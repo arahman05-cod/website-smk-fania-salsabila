@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPMB Online - SMKS Kesehatan Fania Salsabila</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/01-tokens.css" />
+  <link rel="stylesheet" href="styles/02-reset-base.css" />
+  <link rel="stylesheet" href="styles/03-layout.css" />
+  <link rel="stylesheet" href="styles/04-buttons.css" />
+  <link rel="stylesheet" href="styles/05-forms.css" />
+  <link rel="stylesheet" href="styles/06-navigation.css" />
+  <link rel="stylesheet" href="styles/07-cards-badges.css" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="beranda"></section>
+
+    <!-- Program Keahlian / Jurusan -->
+    <section class="section-container" id="jurusan"></section>
+
+    <!-- Info Gelombang & Syarat -->
+    <section class="section-container bg-soft" id="info-spmb"></section>
+
+    <!-- Pengumuman Kelulusan Siswa -->
+    <section class="section-container" id="pengumuman-lulus"></section>
+
+    <!-- Formulir Pendaftaran 4 Langkah -->
+    <section class="section-container bg-soft" id="formulir-pendaftaran">
+      <div class="form-wrapper">
+        <div class="form-header">
+          <span class="badge-pill">Formulir Resmi SPMB</span>
+          <h2>Pendaftaran Calon Peserta Didik Baru</h2>
+          <p id="tahun-ajaran-label"></p>
+        </div>
+
+        <div class="stepper-bar" id="stepper-bar"></div>
+
+        <form id="spmb-form" novalidate>
+          <div id="form-step-container"></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn btn-outline" id="btn-prev" hidden>← Sebelumnya</button>
+            <button type="button" class="btn btn-primary" id="btn-next">Selanjutnya →</button>
+            <button type="submit" class="btn btn-success" id="btn-submit" hidden>Kirim Pendaftaran ✓</button>
+          </div>
+        </form>
+
+        <div id="success-screen" class="success-card" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script type="module" src="scripts/main.js"></script>
+
+  <a href="../index.html" style="
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background-color: #0D47A1;
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  ">
+    ← Kembali ke Web Utama
+  </a>
+</body>
+</html>
