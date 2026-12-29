@@ -47,6 +47,15 @@ async function applySupabasePhotos() {
     };
 
     document.querySelectorAll("img").forEach(img => {
+      // 1. Cek berdasarkan atribut data-slot (misal: data-slot="kepsek")
+      const slot = img.getAttribute("data-slot");
+      if (slot && photos[slot]) {
+        img.src = photos[slot];
+        img.style.display = "block";
+        return;
+      }
+
+      // 2. Cek berdasarkan nama file default di src
       const src = img.getAttribute("src") || "";
       Object.keys(map).forEach(filename => {
         const key = map[filename];
@@ -116,4 +125,5 @@ document.addEventListener("DOMContentLoaded", () => {
   loadComponent("hero-placeholder", "components/hero.html");
   loadComponent("programs-placeholder", "components/programs.html");
   loadComponent("footer-placeholder", "components/footer.html");
+  applySupabasePhotos();
 });
