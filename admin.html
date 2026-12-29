@@ -246,6 +246,7 @@
       <h1>Dashboard CMS (Online — Supabase) — SMKS Kesehatan Fania Salsabila</h1>
       <div class="admin-nav-actions">
         <a href="index.html" target="_blank">Lihat Beranda ↗</a>
+        <a href="profil.html" target="_blank">Halaman Profil ↗</a>
         <a href="berita.html" target="_blank">Halaman Berita ↗</a>
         <a href="galeri.html" target="_blank">Halaman Galeri ↗</a>
         <button id="btn-logout">Keluar</button>
@@ -365,6 +366,63 @@
         <div class="photo-grid" id="galeri-admin-list" style="margin-top: 20px;">Memuat galeri...</div>
       </div>
 
+      <!-- SECTION 6: KELOLA PROFIL SEKOLAH -->
+      <div class="cms-card">
+        <h2>Kelola Teks Profil Sekolah</h2>
+        <p class="cms-subtitle">Ubah teks Tentang Kami, Visi, Misi, Sambutan Kepala Sekolah, dan Identitas yang tampil di halaman <code>profil.html</code>.</p>
+        <form id="profil-form">
+          <div class="form-group">
+            <label for="pf-tentang">Tentang Kami</label>
+            <textarea id="pf-tentang" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pf-visi">Visi</label>
+            <textarea id="pf-visi" rows="2" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pf-misi">Misi (pisahkan setiap poin dengan Enter / baris baru)</label>
+            <textarea id="pf-misi" rows="4" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pf-sambutan">Sambutan Kepala Sekolah</label>
+            <textarea id="pf-sambutan" rows="3" required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="pf-nama-kepsek">Nama / Jabatan Kepala Sekolah</label>
+            <input type="text" id="pf-nama-kepsek" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-nama-sekolah">Nama Sekolah</label>
+            <input type="text" id="pf-nama-sekolah" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-npsn">NPSN</label>
+            <input type="text" id="pf-npsn" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-jenjang">Jenjang / Status</label>
+            <input type="text" id="pf-jenjang" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-alamat">Alamat</label>
+            <input type="text" id="pf-alamat" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-program">Program Keahlian</label>
+            <input type="text" id="pf-program" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-email">Email</label>
+            <input type="email" id="pf-email" required>
+          </div>
+          <div class="form-group">
+            <label for="pf-telepon">Telepon / WhatsApp</label>
+            <input type="text" id="pf-telepon" required>
+          </div>
+          <button type="submit" id="btn-simpan-profil" class="btn-primary">Simpan Perubahan Profil</button>
+        </form>
+      </div>
+
     </main>
   </div>
 
@@ -385,6 +443,8 @@
     const galeriForm = document.getElementById("galeri-form");
     const btnSimpanGaleri = document.getElementById("btn-simpan-galeri");
     const galeriAdminList = document.getElementById("galeri-admin-list");
+    const profilForm = document.getElementById("profil-form");
+    const btnSimpanProfil = document.getElementById("btn-simpan-profil");
 
     const BUCKET_NAME = "website-assets";
 
@@ -408,6 +468,7 @@
         renderBerita();
         renderMedsos();
         renderGaleriAdmin();
+        loadProfilAdmin();
       } else {
         loginSection.style.display = "flex";
         dashboardSection.style.display = "none";
@@ -733,6 +794,65 @@
         btn.addEventListener("click", () => hapusGaleri(btn.dataset.id));
       });
     }
+
+    // === MANAJEMEN PROFIL SEKOLAH (TABEL profil_sekolah) ===
+    async function loadProfilAdmin() {
+      const { data, error } = await supabase
+        .from("profil_sekolah")
+        .select("*")
+        .eq("id", 1)
+        .single();
+
+      if (error || !data) return;
+
+      document.getElementById("pf-tentang").value = data.tentang || "";
+      document.getElementById("pf-visi").value = data.visi || "";
+      document.getElementById("pf-misi").value = data.misi || "";
+      document.getElementById("pf-sambutan").value = data.sambutan || "";
+      document.getElementById("pf-nama-kepsek").value = data.nama_kepsek || "";
+      document.getElementById("pf-nama-sekolah").value = data.nama_sekolah || "";
+      document.getElementById("pf-npsn").value = data.npsn || "";
+      document.getElementById("pf-jenjang").value = data.jenjang_status || "";
+      document.getElementById("pf-alamat").value = data.alamat || "";
+      document.getElementById("pf-program").value = data.program_keahlian || "";
+      document.getElementById("pf-email").value = data.email || "";
+      document.getElementById("pf-telepon").value = data.telepon || "";
+    }
+
+    profilForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      btnSimpanProfil.disabled = true;
+      btnSimpanProfil.textContent = "Menyimpan...";
+
+      const payload = {
+        id: 1,
+        tentang: document.getElementById("pf-tentang").value.trim(),
+        visi: document.getElementById("pf-visi").value.trim(),
+        misi: document.getElementById("pf-misi").value.trim(),
+        sambutan: document.getElementById("pf-sambutan").value.trim(),
+        nama_kepsek: document.getElementById("pf-nama-kepsek").value.trim(),
+        nama_sekolah: document.getElementById("pf-nama-sekolah").value.trim(),
+        npsn: document.getElementById("pf-npsn").value.trim(),
+        jenjang_status: document.getElementById("pf-jenjang").value.trim(),
+        alamat: document.getElementById("pf-alamat").value.trim(),
+        program_keahlian: document.getElementById("pf-program").value.trim(),
+        email: document.getElementById("pf-email").value.trim(),
+        telepon: document.getElementById("pf-telepon").value.trim(),
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await supabase.from("profil_sekolah").upsert(payload);
+
+      btnSimpanProfil.disabled = false;
+      btnSimpanProfil.textContent = "Simpan Perubahan Profil";
+
+      if (error) {
+        alert("Gagal menyimpan profil: " + error.message);
+        return;
+      }
+
+      alert("Profil sekolah berhasil diperbarui!");
+    });
 
     checkAuth();
   </script>
