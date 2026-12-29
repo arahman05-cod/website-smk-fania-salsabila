@@ -11,6 +11,7 @@ async function loadComponent(id, file) {
     el.innerHTML = html;
 
     await applySupabasePhotos();
+    await applySupabaseSocialMedia();
   } catch (error) {
     console.error(error);
   }
@@ -26,7 +27,7 @@ async function applySupabasePhotos() {
       photos[row.slot_key] = row.image_url;
     });
 
-    // Banner Hero Background
+    // Banner Hero Background (cadangan jika masih pakai .hero-proto)
     const hero = document.querySelector(".hero-proto");
     if (hero && photos["hero-gedung"]) {
       hero.style.backgroundImage = `url('${photos["hero-gedung"]}')`;
@@ -34,6 +35,7 @@ async function applySupabasePhotos() {
 
     // Semua <img> berdasarkan nama file default
     const map = {
+      "hero-gedung.jpg": "hero-gedung",
       "hero-praktik.jpg": "hero-praktik",
       "keperawatan.jpg": "keperawatan",
       "farmasi.jpg": "farmasi",
@@ -56,6 +58,29 @@ async function applySupabasePhotos() {
     });
   } catch (err) {
     console.error("Gagal memuat foto dari Supabase:", err);
+  }
+}
+
+async function applySupabaseSocialMedia() {
+  const container = document.getElementById("social-media-links");
+  if (!container) return;
+
+  try {
+    const { data, error } = await supabase
+      .from("social_media")
+      .select("*")
+      .order("id", { ascending: true });
+
+    if (error || !data || data.length === 0) return;
+
+    container.innerHTML = data.map(item => `
+      <a href="${item.url}" target="_blank" rel="noopener"
+         style="display: inline-block; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); padding: 6px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+        ${item.platform}
+      </a>
+    `).join("");
+  } catch (err) {
+    console.error("Gagal memuat media sosial dari Supabase:", err);
   }
 }
 
