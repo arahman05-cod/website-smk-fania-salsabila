@@ -145,6 +145,24 @@
       font-size: 0.95rem;
       box-sizing: border-box;
     }
+    .medsos-inline-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .medsos-inline-form select,
+    .medsos-inline-form input {
+      padding: 10px 12px;
+      border: 1px solid #CBD5E1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .medsos-inline-form input {
+      flex: 1;
+      min-width: 240px;
+    }
     .btn-primary {
       background: #0D47A1;
       color: #FFFFFF;
@@ -290,6 +308,35 @@
         </table>
       </div>
 
+      <!-- SECTION 4: KELOLA MEDIA SOSIAL -->
+      <div class="cms-card">
+        <h2>Kelola Media Sosial Sekolah</h2>
+        <p class="cms-subtitle">Tautan media sosial yang disimpan di tabel <code>social_media</code> Supabase akan tampil otomatis di website.</p>
+        <form id="medsos-form" class="medsos-inline-form">
+          <select id="medsos-platform" required>
+            <option value="Instagram">Instagram</option>
+            <option value="Facebook">Facebook</option>
+            <option value="YouTube">YouTube</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Twitter/X">Twitter/X</option>
+          </select>
+          <input type="url" id="medsos-url" placeholder="https://instagram.com/smkfania..." required>
+          <button type="submit" id="btn-simpan-medsos" class="btn-primary">+ Simpan Medsos</button>
+        </form>
+        <table class="cms-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Link / URL</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="medsos-list">
+            <tr><td colspan="3" style="text-align:center;">Memuat media sosial...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
     </main>
   </div>
 
@@ -304,6 +351,9 @@
     const btnSimpanBerita = document.getElementById("btn-simpan-berita");
     const beritaList = document.getElementById("berita-list");
     const photoGrid = document.getElementById("photo-grid");
+    const medsosForm = document.getElementById("medsos-form");
+    const btnSimpanMedsos = document.getElementById("btn-simpan-medsos");
+    const medsosList = document.getElementById("medsos-list");
 
     const BUCKET_NAME = "website-assets";
 
@@ -325,6 +375,7 @@
         dashboardSection.style.display = "block";
         renderPhotoSlots();
         renderBerita();
+        renderMedsos();
       } else {
         loginSection.style.display = "flex";
         dashboardSection.style.display = "none";
@@ -494,6 +545,71 @@
 
       document.querySelectorAll(".btn-hapus-berita").forEach(btn => {
         btn.addEventListener("click", () => hapusBerita(btn.dataset.id));
+      });
+    }
+
+    // === MANAJEMEN MEDIA SOSIAL (TABEL social_media SUPABASE) ===
+    medsosForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      btnSimpanMedsos.disabled = true;
+      btnSimpanMedsos.textContent = "Menyimpan...";
+
+      const payload = {
+        platform: document.getElementById("medsos-platform").value,
+        url: document.getElementById("medsos-url").value.trim()
+      };
+
+      const { error } = await supabase.from("social_media").insert([payload]);
+
+      btnSimpanMedsos.disabled = false;
+      btnSimpanMedsos.textContent = "+ Simpan Medsos";
+
+      if (error) {
+        alert("Gagal menyimpan media sosial: " + error.message);
+        return;
+      }
+
+      medsosForm.reset();
+      alert("Media sosial berhasil ditambahkan!");
+      renderMedsos();
+    });
+
+    async function hapusMedsos(id) {
+      if (!confirm("Yakin ingin menghapus tautan media sosial ini?")) return;
+      const { error } = await supabase.from("social_media").delete().eq("id", id);
+      if (error) {
+        alert("Gagal menghapus media sosial: " + error.message);
+        return;
+      }
+      renderMedsos();
+    }
+
+    async function renderMedsos() {
+      const { data, error } = await supabase
+        .from("social_media")
+        .select("*")
+        .order("id", { ascending: true });
+
+      if (error) {
+        medsosList.innerHTML = `<tr><td colspan="3" style="color:#DC2626;">Gagal memuat media sosial: ${error.message}</td></tr>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        medsosList.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#64748B;">Belum ada tautan media sosial.</td></tr>`;
+        return;
+      }
+
+      medsosList.innerHTML = data.map(item => `
+        <tr>
+          <td><strong>${item.platform}</strong></td>
+          <td><a href="${item.url}" target="_blank" rel="noopener" style="color:#0D47A1; word-break:break-all;">${item.url}</a></td>
+          <td><button class="btn-danger btn-hapus-medsos" data-id="${item.id}">Hapus</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".btn-hapus-medsos").forEach(btn => {
+        btn.addEventListener("click", () => hapusMedsos(btn.dataset.id));
       });
     }
 
