@@ -1,4 +1,49 @@
 <style>
+  .navbar {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    box-sizing: border-box;
+  }
+  .navbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    max-width: 100%;
+  }
+  .navbar .brand img {
+    height: 44px;
+    width: auto;
+    flex-shrink: 0;
+  }
+  .navbar .brand-text h1 {
+    font-size: 1rem;
+    margin: 0;
+    line-height: 1.2;
+  }
+  .navbar .brand-text span {
+    font-size: 0.75rem;
+    display: block;
+  }
+  .navbar .nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
   .nav-dropdown {
     position: relative;
   }
@@ -57,6 +102,53 @@
     color: #0D47A1 !important;
     font-weight: 600;
   }
+
+  /* === RESPONSIF KHUSUS HP === */
+  @media (max-width: 768px) {
+    .navbar .container {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 10px 12px;
+      gap: 10px;
+    }
+    .navbar .brand {
+      justify-content: center;
+      text-align: left;
+    }
+    .navbar .brand img {
+      height: 38px;
+    }
+    .navbar .brand-text h1 {
+      font-size: 0.88rem;
+    }
+    .navbar .brand-text span {
+      font-size: 0.7rem;
+    }
+    .navbar .nav-links {
+      justify-content: center;
+      width: 100%;
+      gap: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .navbar .nav-links li a {
+      padding: 4px 6px;
+      display: inline-block;
+    }
+    .dropdown-menu {
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      min-width: 190px;
+    }
+    .nav-dropdown:hover .dropdown-menu,
+    .nav-dropdown:focus-within .dropdown-menu {
+      transform: translateX(-50%) translateY(0);
+    }
+    .btn-ppdb {
+      padding: 6px 12px !important;
+      font-size: 0.82rem !important;
+    }
+  }
 </style>
 
 <nav class="navbar">
@@ -68,7 +160,7 @@
         <span>Kota Jambi • NPSN: 10506165</span>
       </div>
     </a>
-    <ul class="nav-links" style="align-items: center;">
+    <ul class="nav-links">
       <li><a href="index.html">Beranda</a></li>
 
       <!-- MENU PROFIL DENGAN SUBMENU -->
