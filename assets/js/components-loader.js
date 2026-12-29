@@ -73,8 +73,9 @@ function getSocialIcon(platform) {
 }
 
 async function applySupabaseSocialMedia() {
-  const container = document.getElementById("social-media-links");
-  if (!container) return;
+  const navContainer = document.getElementById("navbar-social-links");
+  const footerContainer = document.getElementById("social-media-links");
+  if (!navContainer && !footerContainer) return;
 
   try {
     const { data, error } = await supabase
@@ -84,13 +85,26 @@ async function applySupabaseSocialMedia() {
 
     if (error || !data || data.length === 0) return;
 
-    container.innerHTML = data.map(item => `
-      <a href="${item.url}" target="_blank" rel="noopener"
-         style="display: inline-flex; align-items: center; gap: 7px; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
-        ${getSocialIcon(item.platform)}
-        <span>${item.platform}</span>
-      </a>
-    `).join("");
+    // Tampilan ikon bulat ringkas untuk Navbar (latar terang)
+    if (navContainer) {
+      navContainer.innerHTML = data.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener" title="${item.platform}"
+           style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #F1F5F9; color: #0D47A1; border: 1px solid #CBD5E1; text-decoration: none; transition: all 0.2s;">
+          ${getSocialIcon(item.platform)}
+        </a>
+      `).join("");
+    }
+
+    // Tampilan tombol lengkap untuk Footer (latar gelap)
+    if (footerContainer) {
+      footerContainer.innerHTML = data.map(item => `
+        <a href="${item.url}" target="_blank" rel="noopener"
+           style="display: inline-flex; align-items: center; gap: 7px; color: #FFFFFF; text-decoration: none; background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.35); padding: 7px 14px; border-radius: 6px; font-size: 0.85rem; font-weight: 600;">
+          ${getSocialIcon(item.platform)}
+          <span>${item.platform}</span>
+        </a>
+      `).join("");
+    }
   } catch (err) {
     console.error("Gagal memuat media sosial dari Supabase:", err);
   }
