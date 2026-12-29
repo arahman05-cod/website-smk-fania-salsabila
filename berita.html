@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita & Kegiatan - SMKS Kesehatan Fania Salsabila Kota Jambi</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, #0D47A1 0%, #00897B 100%);
+      color: #FFFFFF;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+    .berita-section {
+      padding: 60px 0;
+    }
+    .berita-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .berita-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .berita-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    .berita-banner {
+      height: 160px;
+      background: linear-gradient(135deg, #E3F2FD 0%, #E0F2F1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0D47A1;
+      font-size: 2.5rem;
+      border-bottom: 3px solid #0D47A1;
+    }
+    .berita-banner.pengumuman {
+      border-bottom-color: #F59E0B;
+      color: #B45309;
+    }
+    .berita-banner.kegiatan {
+      border-bottom-color: #00897B;
+      color: #00695C;
+    }
+    .berita-body {
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .berita-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #64748B;
+      margin-bottom: 12px;
+    }
+    .berita-badge {
+      background-color: #E3F2FD;
+      color: #0D47A1;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+    .berita-badge.pengumuman {
+      background-color: #FEF3C7;
+      color: #B45309;
+    }
+    .berita-badge.kegiatan {
+      background-color: #E0F2F1;
+      color: #00695C;
+    }
+    .berita-body h2 {
+      font-size: 1.25rem;
+      color: #0F172A;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+    .berita-body p {
+      color: #475569;
+      line-height: 1.7;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .btn-read {
+      color: #0D47A1;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-read:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="topbar-placeholder"></div>
+  <div id="navbar-placeholder"></div>
+
+  <!-- Header Halaman -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Berita & Kegiatan</h1>
+      <p>Informasi terkini, pengumuman, dan agenda SMKS Kesehatan Fania Salsabila Kota Jambi</p>
+    </div>
+  </section>
+
+  <!-- Konten Utama Berita -->
+  <main class="berita-section">
+    <div class="container">
+      <div class="berita-grid" id="berita-grid">
+        <!-- Berita akan dimuat otomatis dari Supabase -->
+      </div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script type="module" src="assets/js/components-loader.js"></script>
+  <script type="module">
+    import { supabase } from "./assets/js/supabase-config.js";
+
+    const defaultBerita = [
+      {
+        id: 1,
+        judul: "Pendaftaran Peserta Didik Baru (SPMB) Tahun Ajaran 2027/2028 Resmi Dibuka",
+        kategori: "Pengumuman",
+        tanggal: "Desember 2026",
+        isi: "SMKS Kesehatan Fania Salsabila Kota Jambi resmi membuka pendaftaran siswa baru untuk program keahlian Asisten Keperawatan, Farmasi Klinis & Komunitas, serta Teknologi Laboratorium Medik.",
+        link: "spmb-fania-salsabila/index.html",
+        linkText: "Daftar Online Sekarang →"
+      }
+    ];
+
+    function getIconAndClass(kategori) {
+      if (kategori === "Pengumuman") return { icon: "📢", cls: "pengumuman" };
+      if (kategori === "Kegiatan") return { icon: "🏥", cls: "kegiatan" };
+      return { icon: "🎓", cls: "" };
+    }
+
+    async function renderBeritaHalaman() {
+      const container = document.getElementById("berita-grid");
+      const { data, error } = await supabase
+        .from("berita")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      const allBerita = !error && data && data.length > 0 ? data : defaultBerita;
+
+      container.innerHTML = allBerita.map(item => {
+        const meta = getIconAndClass(item.kategori);
+        const link = item.link || "kontak.html";
+        const linkText = item.linkText || "Hubungi Sekolah →";
+
+        return `
+          <article class="berita-card">
+            <div class="berita-banner ${meta.cls}">${meta.icon}</div>
+            <div class="berita-body">
+              <div class="berita-meta">
+                <span class="berita-badge ${meta.cls}">${item.kategori}</span>
+                <span>${item.tanggal}</span>
+              </div>
+              <h2>${item.judul}</h2>
+              <p>${item.isi}</p>
+              <a href="${link}" class="btn-read">${linkText}</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    renderBeritaHalaman();
+  </script>
+</body>
+</html>

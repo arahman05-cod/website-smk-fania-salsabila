@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak Kami - SMKS Kesehatan Fania Salsabila Kota Jambi</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, #0D47A1 0%, #00897B 100%);
+      color: #FFFFFF;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .page-header p {
+      font-size: 1.05rem;
+      opacity: 0.9;
+    }
+    .kontak-section {
+      padding: 60px 0;
+    }
+    .kontak-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .kontak-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid #0D47A1;
+    }
+    .kontak-card.form-card {
+      border-top-color: #00897B;
+    }
+    .kontak-card h2 {
+      color: #0D47A1;
+      margin-bottom: 20px;
+      font-size: 1.4rem;
+    }
+    .kontak-card.form-card h2 {
+      color: #00897B;
+    }
+    .info-item {
+      margin-bottom: 18px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .info-item strong {
+      display: block;
+      color: #0F172A;
+      margin-bottom: 4px;
+    }
+    .info-item a {
+      color: #0D47A1;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .info-item a:hover {
+      text-decoration: underline;
+    }
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #16A34A;
+      color: #FFFFFF !important;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none !important;
+      font-weight: 700;
+      margin-top: 10px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-wa:hover {
+      background-color: #15803D;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: #1E293B;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #00897B;
+      box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.15);
+    }
+    .btn-submit-msg {
+      background-color: #0D47A1;
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.2s ease;
+    }
+    .btn-submit-msg:hover {
+      background-color: #0B3A82;
+    }
+    .map-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+      border-top: 4px solid #F59E0B;
+    }
+    .map-card h2 {
+      padding: 20px 25px 0;
+      color: #0D47A1;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="topbar-placeholder"></div>
+  <div id="navbar-placeholder"></div>
+
+  <!-- Header Halaman -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Kontak Kami</h1>
+      <p>Hubungi SMKS Kesehatan Fania Salsabila Kota Jambi untuk informasi pendaftaran & layanan sekolah</p>
+    </div>
+  </section>
+
+  <!-- Konten Utama Kontak -->
+  <main class="kontak-section">
+    <div class="container">
+      <div class="kontak-grid">
+
+        <!-- Informasi Kontak -->
+        <div class="kontak-card">
+          <h2>Informasi Sekolah</h2>
+          <div class="info-item">
+            <strong>Alamat</strong>
+            Jl. Ir. H. Juanda Lrg. Hasanah I Simpang III Sipin, Kota Baru, Kota Jambi
+          </div>
+          <div class="info-item">
+            <strong>Telepon / WhatsApp</strong>
+            <a href="https://wa.me/6285377377364" target="_blank" rel="noopener">+62 853-7737-7364</a>
+          </div>
+          <div class="info-item">
+            <strong>Email Resmi</strong>
+            <a href="mailto:smkskesehatanfaniasalsabila@gmail.com">smkskesehatanfaniasalsabila@gmail.com</a>
+          </div>
+          <div class="info-item">
+            <strong>Jam Layanan Sekolah</strong>
+            Senin – Sabtu, 07.30 – 14.00 WIB
+          </div>
+
+          <a class="btn-wa" href="https://wa.me/6285377377364?text=Halo%20Admin%20SMKS%20Kesehatan%20Fania%20Salsabila%2C%20saya%20ingin%20bertanya%20informasi%20sekolah." target="_blank" rel="noopener">
+            Chat via WhatsApp →
+          </a>
+        </div>
+
+        <!-- Form Kirim Pesan ke WhatsApp -->
+        <div class="kontak-card form-card">
+          <h2>Kirim Pesan Cepat</h2>
+          <form id="kontak-form">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap</label>
+              <input type="text" id="nama" placeholder="Masukkan nama Anda" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email / No. WhatsApp</label>
+              <input type="text" id="email" placeholder="Contoh: 081234567890" required>
+            </div>
+            <div class="form-group">
+              <label for="pesan">Pesan / Pertanyaan</label>
+              <textarea id="pesan" rows="4" placeholder="Tuliskan pertanyaan Anda di sini..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit-msg">Kirim Pesan ke WhatsApp</button>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Peta Lokasi -->
+      <div class="map-card">
+        <h2>Lokasi Sekolah</h2>
+        <iframe
+          title="Peta SMKS Kesehatan Fania Salsabila Kota Jambi"
+          src="https://www.google.com/maps?q=SMKS+Kesehatan+Fania+Salsabila+Kota+Jambi&output=embed"
+          width="100%"
+          height="350"
+          style="border:0; display:block;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="assets/js/components-loader.js"></script>
+  <script>
+    document.getElementById("kontak-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nama = document.getElementById("nama").value.trim();
+      const kontak = document.getElementById("email").value.trim();
+      const pesan = document.getElementById("pesan").value.trim();
+
+      const teks = `Halo Admin SMKS Kesehatan Fania Salsabila,%0A%0ANama: ${encodeURIComponent(nama)}%0AKontak: ${encodeURIComponent(kontak)}%0APesan: ${encodeURIComponent(pesan)}`;
+      window.open(`https://wa.me/6285377377364?text=${teks}`, "_blank");
+    });
+  </script>
+</body>
+</html>
