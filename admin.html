@@ -247,6 +247,7 @@
       <div class="admin-nav-actions">
         <a href="index.html" target="_blank">Lihat Beranda ↗</a>
         <a href="berita.html" target="_blank">Halaman Berita ↗</a>
+        <a href="galeri.html" target="_blank">Halaman Galeri ↗</a>
         <button id="btn-logout">Keluar</button>
       </div>
     </header>
@@ -336,7 +337,8 @@
           </tbody>
         </table>
       </div>
-<!-- SECTION 5: KELOLA GALERI -->
+
+      <!-- SECTION 5: KELOLA GALERI -->
       <div class="cms-card">
         <h2>Kelola Galeri Kegiatan</h2>
         <p class="cms-subtitle">Upload foto dokumentasi kegiatan sekolah ke tabel <code>galeri</code> Supabase.</p>
@@ -362,6 +364,7 @@
         </form>
         <div class="photo-grid" id="galeri-admin-list" style="margin-top: 20px;">Memuat galeri...</div>
       </div>
+
     </main>
   </div>
 
@@ -379,6 +382,9 @@
     const medsosForm = document.getElementById("medsos-form");
     const btnSimpanMedsos = document.getElementById("btn-simpan-medsos");
     const medsosList = document.getElementById("medsos-list");
+    const galeriForm = document.getElementById("galeri-form");
+    const btnSimpanGaleri = document.getElementById("btn-simpan-galeri");
+    const galeriAdminList = document.getElementById("galeri-admin-list");
 
     const BUCKET_NAME = "website-assets";
 
@@ -401,6 +407,7 @@
         renderPhotoSlots();
         renderBerita();
         renderMedsos();
+        renderGaleriAdmin();
       } else {
         loginSection.style.display = "flex";
         dashboardSection.style.display = "none";
@@ -635,6 +642,95 @@
 
       document.querySelectorAll(".btn-hapus-medsos").forEach(btn => {
         btn.addEventListener("click", () => hapusMedsos(btn.dataset.id));
+      });
+    }
+
+    // === MANAJEMEN GALERI (SUPABASE STORAGE + TABEL galeri) ===
+    galeriForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("g-file");
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      btnSimpanGaleri.disabled = true;
+      btnSimpanGaleri.textContent = "Mengupload...";
+
+      const ext = file.name.split(".").pop().toLowerCase();
+      const filePath = `galeri/foto-${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(BUCKET_NAME)
+        .upload(filePath, file, { upsert: true });
+
+      if (uploadError) {
+        alert("Gagal upload foto galeri: " + uploadError.message);
+        btnSimpanGaleri.disabled = false;
+        btnSimpanGaleri.textContent = "+ Upload ke Galeri";
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from(BUCKET_NAME)
+        .getPublicUrl(filePath);
+
+      const { error: dbError } = await supabase.from("galeri").insert([{
+        judul: document.getElementById("g-judul").value.trim(),
+        kategori: document.getElementById("g-kategori").value,
+        image_url: urlData.publicUrl
+      }]);
+
+      btnSimpanGaleri.disabled = false;
+      btnSimpanGaleri.textContent = "+ Upload ke Galeri";
+
+      if (dbError) {
+        alert("Gagal menyimpan ke tabel galeri: " + dbError.message);
+        return;
+      }
+
+      galeriForm.reset();
+      alert("Foto berhasil ditambahkan ke Galeri!");
+      renderGaleriAdmin();
+    });
+
+    async function hapusGaleri(id) {
+      if (!confirm("Yakin ingin menghapus foto ini dari galeri?")) return;
+      const { error } = await supabase.from("galeri").delete().eq("id", id);
+      if (error) {
+        alert("Gagal menghapus foto galeri: " + error.message);
+        return;
+      }
+      renderGaleriAdmin();
+    }
+
+    async function renderGaleriAdmin() {
+      const { data, error } = await supabase
+        .from("galeri")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        galeriAdminList.innerHTML = `<p style="color:#DC2626;">Gagal memuat galeri: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        galeriAdminList.innerHTML = `<p style="color:#64748B;">Belum ada foto di galeri.</p>`;
+        return;
+      }
+
+      galeriAdminList.innerHTML = data.map(item => `
+        <div class="photo-item">
+          <img src="${item.image_url}" alt="${item.judul}" class="photo-preview">
+          <div>
+            <h3>${item.judul}</h3>
+            <small>${item.kategori}</small>
+          </div>
+          <button class="btn-danger btn-hapus-galeri" data-id="${item.id}">Hapus Foto</button>
+        </div>
+      `).join("");
+
+      document.querySelectorAll(".btn-hapus-galeri").forEach(btn => {
+        btn.addEventListener("click", () => hapusGaleri(btn.dataset.id));
       });
     }
 
