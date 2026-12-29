@@ -1,385 +1,40 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profil Sekolah - SMKS Kesehatan Fania Salsabila Kota Jambi</title>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    .page-header {
-      background: linear-gradient(135deg, #0D47A1 0%, #00897B 100%);
-      color: #FFFFFF;
-      padding: 60px 20px;
-      text-align: center;
-    }
-    .page-header h1 {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-    }
-    .page-header p {
-      font-size: 1.05rem;
-      opacity: 0.9;
-    }
-    .profil-section {
-      padding: 60px 0;
-    }
-    .anchor-target {
-      scroll-margin-top: 90px;
-      margin-bottom: 50px;
-    }
-    .profil-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-      margin-top: 20px;
-    }
-    .profil-card {
-      background: #FFFFFF;
-      border-radius: 12px;
-      padding: 30px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
-      border-top: 4px solid #0D47A1;
-    }
-    .profil-card.misi {
-      border-top-color: #00897B;
-    }
-    .profil-card.amber {
-      border-top-color: #F59E0B;
-    }
-    .profil-card h2 {
-      color: #0D47A1;
-      margin-bottom: 15px;
-      font-size: 1.4rem;
-    }
-    .profil-card.misi h2 {
-      color: #00897B;
-    }
-    .profil-card ul {
-      padding-left: 20px;
-      line-height: 1.8;
-      color: #334155;
-    }
-    .sambutan-layout {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 30px;
-      align-items: center;
-    }
-    .sambutan-layout img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #E2E8F0;
-      border: 3px solid #E2E8F0;
-    }
-    @media (max-width: 768px) {
-      .sambutan-layout {
-        grid-template-columns: 1fr;
-        text-align: center;
-      }
-      .sambutan-layout img {
-        max-width: 240px;
-        margin: 0 auto;
-      }
-    }
-    .feature-mini-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
-    }
-    .feature-mini-card {
-      background: #F8FAFC;
-      border: 1px solid #E2E8F0;
-      border-radius: 10px;
-      padding: 20px;
-    }
-    .feature-mini-card h3 {
-      color: #0D47A1;
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-    }
-    .feature-mini-card p {
-      color: #475569;
-      font-size: 0.92rem;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .fasilitas-img {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      background: #E2E8F0;
-      display: block;
-    }
-    .identitas-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
-    }
-    .identitas-table th,
-    .identitas-table td {
-      padding: 12px 15px;
-      border-bottom: 1px solid #E2E8F0;
-      text-align: left;
-    }
-    .identitas-table th {
-      width: 35%;
-      color: #0D47A1;
-      background-color: #F8FAFC;
-      font-weight: 600;
-    }
-    .section-title {
-      text-align: center;
-      color: #0D47A1;
-      font-size: 1.8rem;
-      margin-bottom: 10px;
-    }
-    .section-subtitle {
-      text-align: center;
-      color: #64748B;
-      margin-bottom: 30px;
-    }
-  </style>
-</head>
-<body>
-
-  <div id="topbar-placeholder"></div>
-  <div id="navbar-placeholder"></div>
-
-  <!-- Header Halaman -->
-  <section class="page-header">
-    <div class="container">
-      <h1>Profil Sekolah</h1>
-      <p>SMKS Kesehatan Fania Salsabila Kota Jambi • NPSN: 10506165</p>
-    </div>
-  </section>
-
-  <!-- Konten Utama Profil -->
-  <main class="profil-section">
-    <div class="container">
-
-      <!-- 1. TENTANG KAMI -->
-      <section id="tentang" class="anchor-target">
-        <div class="profil-card">
-          <h2>Tentang SMKS Kesehatan Fania Salsabila</h2>
-          <p id="p-tentang" style="line-height: 1.8; color: #334155;">
-            SMKS Kesehatan Fania Salsabila Kota Jambi adalah lembaga pendidikan kejuruan bidang kesehatan yang berkomitmen mencetak lulusan tenaga kesehatan menengah yang unggul, kompeten, terampil, dan berakhlak mulia. Dengan dukungan laboratorium praktik modern serta tenaga pendidik praktisi kesehatan, kami mempersiapkan peserta didik agar siap kerja di dunia medis, cerdas, dan berdaya saing tinggi.
-          </p>
-        </div>
-      </section>
-
-      <!-- 2. VISI & MISI -->
-      <section id="visi-misi" class="anchor-target">
-        <div class="profil-grid">
-          <div class="profil-card">
-            <h2>Visi</h2>
-            <p id="p-visi" style="line-height: 1.8; color: #334155; font-style: italic;">
-              "Menjadi Sekolah Menengah Kejuruan Kesehatan unggulan yang mencetak tenaga kesehatan profesional, berkarakter, berakhlak mulia, dan berdaya saing di tingkat regional maupun nasional."
-            </p>
-          </div>
-
-          <div class="profil-card misi">
-            <h2>Misi</h2>
-            <ul id="p-misi">
-              <li>Menyelenggarakan pendidikan dan pelatihan kejuruan kesehatan berbasis kompetensi.</li>
-              <li>Menanamkan nilai-nilai keimanan, ketakwaan, dan etika profesi kesehatan.</li>
-              <li>Mengembangkan sarana laboratorium praktik sesuai standar dunia kerja/industri (DUDI).</li>
-              <li>Menjalin kemitraan aktif dengan rumah sakit, puskesmas, apotek, dan klinik kesehatan.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. SAMBUTAN KEPALA SEKOLAH -->
-      <section id="sambutan" class="anchor-target">
-        <div class="profil-card misi">
-          <h2>Sambutan Kepala Sekolah</h2>
-          <div class="sambutan-layout">
-            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="kepsek" alt="Kepala Sekolah SMKS Kesehatan Fania Salsabila">
-            <div>
-              <p id="p-sambutan" style="line-height: 1.8; color: #334155; margin-top: 0;">
-                Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di website resmi SMKS Kesehatan Fania Salsabila Kota Jambi. Melalui pendidikan vokasi kesehatan yang terintegrasi dengan praktik klinis dan karakter mulia, kami siap mendampingi putra-putri Anda menjadi tenaga kesehatan yang kompeten, humanis, dan siap menghadapi tantangan masa depan.
-              </p>
-              <p id="p-nama-kepsek" style="color: #0D47A1; font-weight: 700; margin-bottom: 0;">Kepala Sekolah SMKS Kesehatan Fania Salsabila</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. STRUKTUR ORGANISASI -->
-      <section id="struktur" class="anchor-target">
-        <h2 class="section-title">Struktur Organisasi</h2>
-        <p class="section-subtitle">Tata kelola dan manajemen SMKS Kesehatan Fania Salsabila Kota Jambi</p>
-        <div class="profil-card">
-          <div class="feature-mini-grid">
-            <div class="feature-mini-card">
-              <h3>Yayasan Al Ittihad</h3>
-              <p>Badan penyelenggara yang menaungi pengembangan mutu dan fasilitas sekolah.</p>
-            </div>
-            <div class="feature-mini-card">
-              <h3>Kepala Sekolah</h3>
-              <p>Memimpin penyelenggaraan pendidikan, manajerial, serta kemitraan industri kesehatan.</p>
-            </div>
-            <div class="feature-mini-card">
-              <h3>Wakil &amp; Staf Manajemen</h3>
-              <p>Bidang Kurikulum, Kesiswaan, Sarana Prasarana, serta Hubungan Industri (Hubin).</p>
-            </div>
-            <div class="feature-mini-card">
-              <h3>Ketua Program Keahlian</h3>
-              <p>Asisten Keperawatan, Farmasi Klinis &amp; Komunitas, serta Teknologi Laboratorium Medik.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. FASILITAS & LABORATORIUM -->
-      <section id="fasilitas" class="anchor-target">
-        <h2 class="section-title">Fasilitas &amp; Laboratorium</h2>
-        <p class="section-subtitle">Sarana praktik sesuai standar dunia kerja dan layanan kesehatan</p>
-        <div class="profil-card misi">
-          <div class="feature-mini-grid">
-            <div class="feature-mini-card">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="lab-keperawatan" alt="Lab. Asisten Keperawatan" class="fasilitas-img">
-              <h3>Lab. Asisten Keperawatan</h3>
-              <p>Dilengkapi phantom/manekin pasien, tempat tidur klinis, serta peralatan tindakan keperawatan dasar.</p>
-            </div>
-            <div class="feature-mini-card">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="lab-farmasi" alt="Lab. Farmasi Klinis" class="fasilitas-img">
-              <h3>Lab. Farmasi Klinis</h3>
-              <p>Ruang peracikan obat, timbangan analitik, dan simulasi pelayanan apotek profesional.</p>
-            </div>
-            <div class="feature-mini-card">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="lab-tlm" alt="Lab. Teknologi Lab Medik" class="fasilitas-img">
-              <h3>Lab. Teknologi Lab Medik</h3>
-              <p>Mikroskop, sentrifus, reagen uji, serta peralatan pemeriksaan sampel medis standar.</p>
-            </div>
-            <div class="feature-mini-card">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="lab-komputer" alt="Lab. Komputer" class="fasilitas-img">
-              <h3>Lab. Komputer</h3>
-              <p>Dilengkapi perangkat komputer modern dan koneksi internet untuk pembelajaran digital serta ujian berbasis komputer (CBT).</p>
-            </div>
-            <div class="feature-mini-card">
-              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="ruang-kelas" alt="Ruang Kelas & Perpustakaan" class="fasilitas-img">
-              <h3>Ruang Kelas &amp; Perpustakaan</h3>
-              <p>Lingkungan belajar nyaman, referensi kesehatan lengkap, serta akses teknologi informasi.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. AKREDITASI & PRESTASI -->
+<!-- 6. AKREDITASI & PRESTASI -->
       <section id="prestasi" class="anchor-target">
         <h2 class="section-title">Akreditasi &amp; Prestasi</h2>
         <p class="section-subtitle">Komitmen mutu dan capaian lulusan SMKS Kesehatan Fania Salsabila</p>
         <div class="profil-card amber">
+
+          <!-- Kartu Utama Akreditasi Unggul + Foto -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; align-items: center; background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px; padding: 20px; margin-bottom: 24px;">
+            <div>
+              <span style="display: inline-block; background: #0D47A1; color: #FFFFFF; font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;">TERAKREDITASI</span>
+              <h3 style="color: #0D47A1; font-size: 1.5rem; margin: 0 0 8px;">Nilai Akreditasi: UNGGUL</h3>
+              <p style="color: #334155; font-size: 0.95rem; line-height: 1.7; margin: 0;">
+                SMKS Kesehatan Fania Salsabila Kota Jambi telah meraih predikat <strong>Akreditasi Unggul</strong> sebagai bukti komitmen tinggi dalam menjaga mutu pendidikan, tata kelola sekolah, fasilitas laboratorium modern, serta kompetensi lulusan di bidang kesehatan.
+              </p>
+            </div>
+            <div>
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="akreditasi" alt="Sertifikat Akreditasi Unggul" class="fasilitas-img" style="height: 200px; margin-bottom: 0; border: 2px solid #FCD34D;">
+            </div>
+          </div>
+
+          <!-- Grid Prestasi + Foto -->
           <div class="feature-mini-grid">
             <div class="feature-mini-card">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="prestasi-1" alt="Kompetensi Tersertifikasi" class="fasilitas-img">
               <h3>Kompetensi Tersertifikasi</h3>
               <p>Uji Kompetensi Keahlian (UKK) bersama praktisi rumah sakit, apotek, dan laboratorium kesehatan.</p>
             </div>
             <div class="feature-mini-card">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="prestasi-2" alt="Siap Kerja & Kuliah" class="fasilitas-img">
               <h3>Siap Kerja &amp; Kuliah</h3>
               <p>Lulusan terserap di fasilitas kesehatan maupun melanjutkan pendidikan ke perguruan tinggi kesehatan.</p>
             </div>
             <div class="feature-mini-card">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-slot="prestasi-3" alt="Prestasi Akademik & Non-Akademik" class="fasilitas-img">
               <h3>Prestasi Akademik &amp; Non-Akademik</h3>
               <p>Aktif berpartisipasi dalam lomba kompetensi kesehatan, pramuka, dan kegiatan sosial masyarakat.</p>
             </div>
           </div>
         </div>
       </section>
-
-      <!-- IDENTITAS SEKOLAH -->
-      <section id="identitas" class="anchor-target" style="margin-bottom: 0;">
-        <h2 class="section-title">Identitas Sekolah</h2>
-        <p class="section-subtitle">Informasi resmi SMKS Kesehatan Fania Salsabila Kota Jambi</p>
-
-        <div class="profil-card amber">
-          <table class="identitas-table">
-            <tr>
-              <th>Nama Sekolah</th>
-              <td id="p-nama-sekolah">SMKS Kesehatan Fania Salsabila</td>
-            </tr>
-            <tr>
-              <th>NPSN</th>
-              <td id="p-npsn">10506165</td>
-            </tr>
-            <tr>
-              <th>Jenjang / Status</th>
-              <td id="p-jenjang">SMK / Swasta</td>
-            </tr>
-            <tr>
-              <th>Alamat</th>
-              <td id="p-alamat">Jl. Ir. H. Juanda Lrg. Hasanah I Simpang III Sipin, Kota Baru, Kota Jambi</td>
-            </tr>
-            <tr>
-              <th>Program Keahlian</th>
-              <td id="p-program">Asisten Keperawatan, Farmasi Klinis &amp; Komunitas, Teknologi Laboratorium Medik</td>
-            </tr>
-            <tr>
-              <th>Email</th>
-              <td id="p-email">smkskesehatanfaniasalsabila@gmail.com</td>
-            </tr>
-            <tr>
-              <th>Telepon / WhatsApp</th>
-              <td id="p-telepon">+62 853-7737-7364</td>
-            </tr>
-          </table>
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <div id="footer-placeholder"></div>
-
-  <script type="module" src="assets/js/components-loader.js"></script>
-  <script type="module">
-    import { supabase } from "./assets/js/supabase-config.js";
-
-    async function loadProfilSekolah() {
-      const { data, error } = await supabase
-        .from("profil_sekolah")
-        .select("*")
-        .eq("id", 1)
-        .single();
-
-      if (error || !data) return;
-
-      const setText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el && value) el.textContent = value;
-      };
-
-      setText("p-tentang", data.tentang);
-      if (data.visi) setText("p-visi", `"${data.visi}"`);
-      setText("p-sambutan", data.sambutan);
-      setText("p-nama-kepsek", data.nama_kepsek);
-      setText("p-nama-sekolah", data.nama_sekolah);
-      setText("p-npsn", data.npsn);
-      setText("p-jenjang", data.jenjang_status);
-      setText("p-alamat", data.alamat);
-      setText("p-program", data.program_keahlian);
-      setText("p-email", data.email);
-      setText("p-telepon", data.telepon);
-
-      const misiList = document.getElementById("p-misi");
-      if (misiList && data.misi) {
-        const items = data.misi.split("\n").map(s => s.trim()).filter(Boolean);
-        if (items.length > 0) {
-          misiList.innerHTML = items.map(item => `<li>${item}</li>`).join("");
-        }
-      }
-    }
-
-    loadProfilSekolah();
-  </script>
-</body>
-</html>
