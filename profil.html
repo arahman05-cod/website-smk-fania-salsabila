@@ -160,7 +160,7 @@
       <section id="tentang" class="anchor-target">
         <div class="profil-card">
           <h2>Tentang SMKS Kesehatan Fania Salsabila</h2>
-          <p style="line-height: 1.8; color: #334155;">
+          <p id="p-tentang" style="line-height: 1.8; color: #334155;">
             SMKS Kesehatan Fania Salsabila Kota Jambi adalah lembaga pendidikan kejuruan bidang kesehatan yang berkomitmen mencetak lulusan tenaga kesehatan menengah yang unggul, kompeten, terampil, dan berakhlak mulia. Dengan dukungan laboratorium praktik modern serta tenaga pendidik praktisi kesehatan, kami mempersiapkan peserta didik agar siap kerja di dunia medis, cerdas, dan berdaya saing tinggi.
           </p>
         </div>
@@ -171,14 +171,14 @@
         <div class="profil-grid">
           <div class="profil-card">
             <h2>Visi</h2>
-            <p style="line-height: 1.8; color: #334155; font-style: italic;">
+            <p id="p-visi" style="line-height: 1.8; color: #334155; font-style: italic;">
               "Menjadi Sekolah Menengah Kejuruan Kesehatan unggulan yang mencetak tenaga kesehatan profesional, berkarakter, berakhlak mulia, dan berdaya saing di tingkat regional maupun nasional."
             </p>
           </div>
 
           <div class="profil-card misi">
             <h2>Misi</h2>
-            <ul>
+            <ul id="p-misi">
               <li>Menyelenggarakan pendidikan dan pelatihan kejuruan kesehatan berbasis kompetensi.</li>
               <li>Menanamkan nilai-nilai keimanan, ketakwaan, dan etika profesi kesehatan.</li>
               <li>Mengembangkan sarana laboratorium praktik sesuai standar dunia kerja/industri (DUDI).</li>
@@ -195,10 +195,10 @@
           <div class="sambutan-layout">
             <img src="assets/img/kepsek.jpg" alt="Kepala Sekolah SMKS Kesehatan Fania Salsabila" onerror="this.src=''; this.alt='Foto Kepala Sekolah';">
             <div>
-              <p style="line-height: 1.8; color: #334155; margin-top: 0;">
+              <p id="p-sambutan" style="line-height: 1.8; color: #334155; margin-top: 0;">
                 Assalamu'alaikum Warahmatullahi Wabarakatuh. Selamat datang di website resmi SMKS Kesehatan Fania Salsabila Kota Jambi. Melalui pendidikan vokasi kesehatan yang terintegrasi dengan praktik klinis dan karakter mulia, kami siap mendampingi putra-putri Anda menjadi tenaga kesehatan yang kompeten, humanis, dan siap menghadapi tantangan masa depan.
               </p>
-              <p style="color: #0D47A1; font-weight: 700; margin-bottom: 0;">Kepala Sekolah SMKS Kesehatan Fania Salsabila</p>
+              <p id="p-nama-kepsek" style="color: #0D47A1; font-weight: 700; margin-bottom: 0;">Kepala Sekolah SMKS Kesehatan Fania Salsabila</p>
             </div>
           </div>
         </div>
@@ -287,31 +287,31 @@
           <table class="identitas-table">
             <tr>
               <th>Nama Sekolah</th>
-              <td>SMKS Kesehatan Fania Salsabila</td>
+              <td id="p-nama-sekolah">SMKS Kesehatan Fania Salsabila</td>
             </tr>
             <tr>
               <th>NPSN</th>
-              <td>10506165</td>
+              <td id="p-npsn">10506165</td>
             </tr>
             <tr>
               <th>Jenjang / Status</th>
-              <td>SMK / Swasta</td>
+              <td id="p-jenjang">SMK / Swasta</td>
             </tr>
             <tr>
               <th>Alamat</th>
-              <td>Jl. Ir. H. Juanda Lrg. Hasanah I Simpang III Sipin, Kota Baru, Kota Jambi</td>
+              <td id="p-alamat">Jl. Ir. H. Juanda Lrg. Hasanah I Simpang III Sipin, Kota Baru, Kota Jambi</td>
             </tr>
             <tr>
               <th>Program Keahlian</th>
-              <td>Asisten Keperawatan, Farmasi Klinis &amp; Komunitas, Teknologi Laboratorium Medik</td>
+              <td id="p-program">Asisten Keperawatan, Farmasi Klinis &amp; Komunitas, Teknologi Laboratorium Medik</td>
             </tr>
             <tr>
               <th>Email</th>
-              <td>smkskesehatanfaniasalsabila@gmail.com</td>
+              <td id="p-email">smkskesehatanfaniasalsabila@gmail.com</td>
             </tr>
             <tr>
               <th>Telepon / WhatsApp</th>
-              <td>+62 853-7737-7364</td>
+              <td id="p-telepon">+62 853-7737-7364</td>
             </tr>
           </table>
         </div>
@@ -323,5 +323,45 @@
   <div id="footer-placeholder"></div>
 
   <script type="module" src="assets/js/components-loader.js"></script>
+  <script type="module">
+    import { supabase } from "./assets/js/supabase-config.js";
+
+    async function loadProfilSekolah() {
+      const { data, error } = await supabase
+        .from("profil_sekolah")
+        .select("*")
+        .eq("id", 1)
+        .single();
+
+      if (error || !data) return;
+
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el && value) el.textContent = value;
+      };
+
+      setText("p-tentang", data.tentang);
+      if (data.visi) setText("p-visi", `"${data.visi}"`);
+      setText("p-sambutan", data.sambutan);
+      setText("p-nama-kepsek", data.nama_kepsek);
+      setText("p-nama-sekolah", data.nama_sekolah);
+      setText("p-npsn", data.npsn);
+      setText("p-jenjang", data.jenjang_status);
+      setText("p-alamat", data.alamat);
+      setText("p-program", data.program_keahlian);
+      setText("p-email", data.email);
+      setText("p-telepon", data.telepon);
+
+      const misiList = document.getElementById("p-misi");
+      if (misiList && data.misi) {
+        const items = data.misi.split("\n").map(s => s.trim()).filter(Boolean);
+        if (items.length > 0) {
+          misiList.innerHTML = items.map(item => `<li>${item}</li>`).join("");
+        }
+      }
+    }
+
+    loadProfilSekolah();
+  </script>
 </body>
 </html>
