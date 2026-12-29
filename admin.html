@@ -17,15 +17,17 @@
       align-items: center;
       min-height: 100vh;
       padding: 20px;
+      box-sizing: border-box;
     }
     .login-card {
       background: #FFFFFF;
       padding: 35px;
       border-radius: 12px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
       width: 100%;
       max-width: 380px;
       border-top: 5px solid #0D47A1;
+      box-sizing: border-box;
     }
     .login-card h2 {
       color: #0D47A1;
@@ -41,24 +43,28 @@
     .admin-header {
       background: #0D47A1;
       color: #FFFFFF;
-      padding: 15px 30px;
+      padding: 15px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
     .admin-header h1 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       margin: 0;
+    }
+    .admin-nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
     .admin-nav-actions a,
     .admin-nav-actions button {
       color: #FFFFFF;
       text-decoration: none;
-      margin-left: 10px;
       font-size: 0.85rem;
-      background: rgba(255,255,255,0.18);
+      background: rgba(255, 255, 255, 0.18);
       border: none;
       padding: 8px 14px;
       border-radius: 6px;
@@ -66,15 +72,16 @@
     }
     .admin-container {
       max-width: 1100px;
-      margin: 30px auto;
-      padding: 0 20px;
+      margin: 24px auto;
+      padding: 0 16px;
+      box-sizing: border-box;
     }
     .cms-card {
       background: #FFFFFF;
       border-radius: 10px;
-      padding: 25px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      margin-bottom: 25px;
+      padding: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      margin-bottom: 24px;
     }
     .cms-card h2 {
       color: #0D47A1;
@@ -90,8 +97,8 @@
     }
     .photo-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
     }
     .photo-item {
       border: 1px solid #E2E8F0;
@@ -161,7 +168,7 @@
     }
     .medsos-inline-form input {
       flex: 1;
-      min-width: 240px;
+      min-width: 220px;
     }
     .btn-primary {
       background: #0D47A1;
@@ -189,10 +196,15 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
     .cms-table {
       width: 100%;
       border-collapse: collapse;
       margin-top: 10px;
+      min-width: 500px;
     }
     .cms-table th,
     .cms-table td {
@@ -200,10 +212,19 @@
       border-bottom: 1px solid #E2E8F0;
       text-align: left;
       font-size: 0.9rem;
+      vertical-align: middle;
     }
     .cms-table th {
       background: #F8FAFC;
       color: #0F172A;
+    }
+    .thumb-berita {
+      width: 64px;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 4px;
+      background: #E2E8F0;
+      display: block;
     }
     .status-badge {
       display: inline-block;
@@ -234,7 +255,7 @@
         </div>
         <button type="submit" class="btn-primary" style="width: 100%;">Masuk Dashboard</button>
       </form>
-      <div style="text-align: center; margin-top: 10px;">
+      <div style="text-align: center; margin-top: 12px;">
         <a href="index.html" style="color: #0D47A1; font-size: 0.85rem; text-decoration: none;">← Kembali ke Website</a>
       </div>
     </div>
@@ -265,7 +286,7 @@
       <!-- SECTION 2: TAMBAH BERITA -->
       <div class="cms-card">
         <h2>Tambah Berita / Pengumuman Baru</h2>
-        <p class="cms-subtitle">Berita langsung disimpan ke database online <b>Supabase</b> dan tampil di halaman Berita.</p>
+        <p class="cms-subtitle">Berita &amp; foto disimpan ke database online <b>Supabase</b> dan tampil otomatis di halaman Berita.</p>
         <form id="berita-form">
           <div class="form-group">
             <label for="b-judul">Judul Berita</label>
@@ -287,6 +308,10 @@
             <label for="b-isi">Ringkasan Isi Berita</label>
             <textarea id="b-isi" rows="3" placeholder="Tuliskan ringkasan berita di sini..." required></textarea>
           </div>
+          <div class="form-group">
+            <label for="b-foto">Foto Berita / Kegiatan (Opsional)</label>
+            <input type="file" id="b-foto" accept="image/*">
+          </div>
           <button type="submit" id="btn-simpan-berita" class="btn-primary">+ Simpan Berita ke Supabase</button>
         </form>
       </div>
@@ -295,19 +320,22 @@
       <div class="cms-card">
         <h2>Daftar Berita Online</h2>
         <p class="cms-subtitle">Semua berita yang tersimpan di tabel <code>berita</code> Supabase.</p>
-        <table class="cms-table">
-          <thead>
-            <tr>
-              <th>Judul</th>
-              <th>Kategori</th>
-              <th>Tanggal</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="berita-list">
-            <tr><td colspan="4" style="text-align:center;">Memuat berita...</td></tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th>Foto</th>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Tanggal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="berita-list">
+              <tr><td colspan="5" style="text-align:center;">Memuat berita...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- SECTION 4: KELOLA MEDIA SOSIAL -->
@@ -325,18 +353,20 @@
           <input type="url" id="medsos-url" placeholder="https://instagram.com/smkfania..." required>
           <button type="submit" id="btn-simpan-medsos" class="btn-primary">+ Simpan Medsos</button>
         </form>
-        <table class="cms-table">
-          <thead>
-            <tr>
-              <th>Platform</th>
-              <th>Link / URL</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="medsos-list">
-            <tr><td colspan="3" style="text-align:center;">Memuat media sosial...</td></tr>
-          </tbody>
-        </table>
+        <div class="table-responsive">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Link / URL</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="medsos-list">
+              <tr><td colspan="3" style="text-align:center;">Memuat media sosial...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <!-- SECTION 5: KELOLA GALERI -->
@@ -466,11 +496,9 @@
       { key: "akreditasi", label: "Foto Sertifikat Akreditasi (Unggul)", file: "assets/img/akreditasi.jpg" },
       { key: "prestasi-1", label: "Foto Kompetensi Tersertifikasi", file: "assets/img/prestasi-1.jpg" },
       { key: "prestasi-2", label: "Foto Siap Kerja & Kuliah", file: "assets/img/prestasi-2.jpg" },
-    
       { key: "prestasi-3", label: "Foto Prestasi Akademik & Non-Akademik", file: "assets/img/prestasi-3.jpg" },
       { key: "struktur-organisasi", label: "Foto Bagan Struktur Organisasi", file: "assets/img/struktur-organisasi.jpg" }
     ];
-   
 
     function checkAuth() {
       if (localStorage.getItem("cms_logged_in") === "true") {
@@ -560,11 +588,9 @@
         .from(BUCKET_NAME)
         .getPublicUrl(filePath);
 
-      const publicUrl = urlData.publicUrl;
-
       const { error: dbError } = await supabase
         .from("website_photos")
-        .upsert({ slot_key: key, image_url: publicUrl, updated_at: new Date().toISOString() });
+        .upsert({ slot_key: key, image_url: urlData.publicUrl, updated_at: new Date().toISOString() });
 
       if (dbError) {
         alert("Foto terupload tapi gagal disimpan ke tabel website_photos: " + dbError.message);
@@ -585,17 +611,42 @@
       renderPhotoSlots();
     }
 
-    // === MANAJEMEN BERITA (TABEL berita SUPABASE) ===
+    // === MANAJEMEN BERITA (TABEL berita SUPABASE + FOTO) ===
     beritaForm.addEventListener("submit", async function (e) {
       e.preventDefault();
       btnSimpanBerita.disabled = true;
       btnSimpanBerita.textContent = "Menyimpan...";
 
+      let gambarUrl = null;
+      const fotoInput = document.getElementById("b-foto");
+      if (fotoInput && fotoInput.files.length > 0) {
+        const file = fotoInput.files[0];
+        const ext = file.name.split(".").pop().toLowerCase();
+        const filePath = `berita/foto-${Date.now()}.${ext}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from(BUCKET_NAME)
+          .upload(filePath, file, { upsert: true });
+
+        if (uploadError) {
+          alert("Gagal upload foto berita: " + uploadError.message);
+          btnSimpanBerita.disabled = false;
+          btnSimpanBerita.textContent = "+ Simpan Berita ke Supabase";
+          return;
+        }
+
+        const { data: urlData } = supabase.storage
+          .from(BUCKET_NAME)
+          .getPublicUrl(filePath);
+        gambarUrl = urlData.publicUrl;
+      }
+
       const payload = {
         judul: document.getElementById("b-judul").value.trim(),
         kategori: document.getElementById("b-kategori").value,
         tanggal: document.getElementById("b-tanggal").value.trim(),
-        isi: document.getElementById("b-isi").value.trim()
+        isi: document.getElementById("b-isi").value.trim(),
+        gambar_url: gambarUrl
       };
 
       const { error } = await supabase.from("berita").insert([payload]);
@@ -630,17 +681,18 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        beritaList.innerHTML = `<tr><td colspan="4" style="color:#DC2626;">Gagal memuat berita: ${error.message}</td></tr>`;
+        beritaList.innerHTML = `<tr><td colspan="5" style="color:#DC2626;">Gagal memuat berita: ${error.message}</td></tr>`;
         return;
       }
 
       if (!data || data.length === 0) {
-        beritaList.innerHTML = `<tr><td colspan="4" style="text-align:center; color:#64748B;">Belum ada berita di Supabase.</td></tr>`;
+        beritaList.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748B;">Belum ada berita di Supabase.</td></tr>`;
         return;
       }
 
       beritaList.innerHTML = data.map(item => `
         <tr>
+          <td>${item.gambar_url ? `<img src="${item.gambar_url}" alt="${item.judul}" class="thumb-berita">` : '<span style="color:#94A3B8; font-size:0.75rem;">-</span>'}</td>
           <td><strong>${item.judul}</strong></td>
           <td>${item.kategori}</td>
           <td>${item.tanggal}</td>
