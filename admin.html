@@ -825,8 +825,9 @@
       { key: "struktur-organisasi", label: "Foto Bagan Struktur Organisasi", file: "assets/img/struktur-organisasi.jpg" }
     ];
 
-    function checkAuth() {
-      if (localStorage.getItem("cms_logged_in") === "true") {
+    async function checkAuth() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (session) {
         loginSection.style.display = "none";
         dashboardSection.style.display = "block";
         renderPhotoSlots();
