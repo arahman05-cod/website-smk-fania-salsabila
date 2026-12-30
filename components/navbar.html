@@ -1,49 +1,73 @@
 <style>
   .navbar {
     width: 100%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2E8F0;
     box-sizing: border-box;
   }
   .navbar .container {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
+    flex-direction: column;
     max-width: 1200px;
     margin: 0 auto;
-    padding: 10px 16px;
+    padding: 12px 16px 10px;
+    gap: 10px;
     box-sizing: border-box;
   }
+
+  /* Baris Atas: Logo & Nama Sekolah */
   .navbar .brand {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     text-decoration: none;
-    max-width: 100%;
+    width: fit-content;
   }
   .navbar .brand img {
-    height: 44px;
+    height: 46px;
     width: auto;
     flex-shrink: 0;
   }
   .navbar .brand-text h1 {
-    font-size: 1rem;
+    font-size: 1.05rem;
     margin: 0;
     line-height: 1.2;
+    color: #0D47A1;
   }
   .navbar .brand-text span {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     display: block;
+    color: #475569;
   }
+
+  /* Baris Bawah: Menu Kiri & Tombol Kanan */
   .navbar .nav-links {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 14px;
+    width: 100%;
+    gap: 6px 18px;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #F1F5F9;
+    box-sizing: border-box;
   }
+  .navbar .nav-links > li > a {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #1E293B;
+    text-decoration: none;
+    transition: color 0.18s ease;
+  }
+  .navbar .nav-links > li > a:hover {
+    color: #1565C0;
+  }
+
+  /* Mendorong tombol PPDB, Login & Sosmed ke ujung kanan */
+  .nav-push-right {
+    margin-left: auto;
+  }
+
   .nav-dropdown {
     position: relative;
   }
@@ -123,7 +147,6 @@
   /* === RESPONSIF KHUSUS HP === */
   @media (max-width: 768px) {
     .navbar .container {
-      flex-direction: column;
       align-items: center;
       text-align: center;
       padding: 10px 12px;
@@ -143,10 +166,13 @@
       font-size: 0.7rem;
     }
     .navbar .nav-links {
+      flex-wrap: wrap;
       justify-content: center;
-      width: 100%;
       gap: 6px 10px;
       font-size: 0.85rem;
+    }
+    .nav-push-right {
+      margin-left: 0;
     }
     .navbar .nav-links li a {
       padding: 4px 6px;
@@ -211,7 +237,7 @@
       </li>
 
       <li><a href="kontak.html">Kontak</a></li>
-      <li><a href="spmb-fania-salsabila/index.html" class="btn-ppdb">PPDB ONLINE</a></li>
+      <li class="nav-push-right"><a href="spmb-fania-salsabila/index.html" class="btn-ppdb">PPDB ONLINE</a></li>
       <li><a href="admin.html" class="btn-login-nav">Login</a></li>
       <li id="navbar-social-links" style="display: flex; align-items: center; gap: 6px;"></li>
     </ul>
