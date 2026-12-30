@@ -114,6 +114,13 @@
       color: #64748B;
       margin: 0;
     }
+    .gtk-status {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #64748B;
+      padding: 36px 16px;
+      font-size: 0.95rem;
+    }
 
     @media (max-width: 960px) {
       .gtk-grid {
@@ -143,99 +150,87 @@
   <main class="gtk-section">
     <!-- Tombol Filter -->
     <div class="gtk-filter">
-      <button class="active" onclick="filterGTK('all', this)">Semua</button>
-      <button onclick="filterGTK('pimpinan', this)">Pimpinan &amp; Kaprog</button>
-      <button onclick="filterGTK('guru', this)">Guru Produktif &amp; Umum</button>
-      <button onclick="filterGTK('tendik', this)">Tenaga Kependidikan</button>
+      <button class="active" data-role="all">Semua</button>
+      <button data-role="pimpinan">Pimpinan &amp; Kaprog</button>
+      <button data-role="guru">Guru Produktif &amp; Umum</button>
+      <button data-role="tendik">Tenaga Kependidikan</button>
     </div>
 
-    <!-- Daftar GTK (Silakan sesuaikan nama, gelar, dan foto di folder assets/img/) -->
+    <!-- Grid Data GTK (Dimuat Otomatis dari Supabase) -->
     <div class="gtk-grid" id="gtkGrid">
-
-      <div class="gtk-card" data-role="pimpinan">
-        <div class="gtk-photo-wrap">
-          <img src="assets/img/kepsek.jpg" alt="Kepala Sekolah" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+Kepala+Sekolah'">
-        </div>
-        <div class="gtk-info">
-          <span class="gtk-badge">Pimpinan</span>
-          <h3>Kepala Sekolah</h3>
-          <p>Kepala SMKS Kesehatan Fania Salsabila</p>
-        </div>
-      </div>
-
-      <div class="gtk-card" data-role="pimpinan">
-        <div class="gtk-photo-wrap">
-          <img src="assets/img/guru-1.jpg" alt="Waka Kurikulum" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
-        </div>
-        <div class="gtk-info">
-          <span class="gtk-badge">Pimpinan</span>
-          <h3>Nama Waka Kurikulum</h3>
-          <p>Wakil Kepala Bidang Kurikulum</p>
-        </div>
-      </div>
-
-      <div class="gtk-card" data-role="pimpinan">
-        <div class="gtk-photo-wrap">
-          <img src="assets/img/guru-2.jpg" alt="Kaprog Keperawatan" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
-        </div>
-        <div class="gtk-info">
-          <span class="gtk-badge">Kaprog</span>
-          <h3>Nama Kaprog Keperawatan</h3>
-          <p>Ketua Program Asisten Keperawatan</p>
-        </div>
-      </div>
-
-      <div class="gtk-card" data-role="pimpinan">
-        <div class="gtk-photo-wrap">
-          <img src="assets/img/guru-3.jpg" alt="Kaprog Farmasi" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
-        </div>
-        <div class="gtk-info">
-          <span class="gtk-badge">Kaprog</span>
-          <h3>Nama Kaprog Farmasi</h3>
-          <p>Ketua Program Farmasi Klinis</p>
-        </div>
-      </div>
-
-      <div class="gtk-card" data-role="guru">
-        <div class="gtk-photo-wrap">
-          <img src="assets/img/guru-4.jpg" alt="Guru TLM" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
-        </div>
-        <div class="gtk-info">
-          <span class="gtk-badge">Guru Produktif</span>
-          <h3>Nama Guru TLM</h3>
-          <p>Teknologi Laboratorium Medik</p>
-        </div>
-      </div>
-
-      <div class="gtk-card" data-role="tendik">
-        <div class="gtk-photo-wrap">
-          <img src="assets/img/tendik-1.jpg" alt="Staf TU" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+Tendik'">
-        </div>
-        <div class="gtk-info">
-          <span class="gtk-badge">Tendik</span>
-          <h3>Nama Kepala TU</h3>
-          <p>Tata Usaha &amp; Administrasi</p>
-        </div>
-      </div>
-
+      <div class="gtk-status">Memuat data Guru &amp; Tenaga Kependidikan...</div>
     </div>
   </main>
 
   <div id="footer-placeholder"></div>
 
   <script type="module" src="assets/js/components-loader.js"></script>
-  <script>
-    function filterGTK(role, btn) {
-      document.querySelectorAll('.gtk-filter button').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.gtk-card').forEach(card => {
-        if (role === 'all' || card.dataset.role === role) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
+  <script type="module">
+    import { supabase } from "./assets/js/supabase-config.js";
+
+    const gtkGrid = document.getElementById("gtkGrid");
+    const filterButtons = document.querySelectorAll(".gtk-filter button");
+    let allGtkData = [];
+
+    function getBadgeLabel(kategori) {
+      if (kategori === "pimpinan") return "Pimpinan";
+      if (kategori === "tendik") return "Tendik";
+      return "Guru";
     }
+
+    function renderGtkCards(filterRole = "all") {
+      const filtered = filterRole === "all"
+        ? allGtkData
+        : allGtkData.filter(item => item.kategori === filterRole);
+
+      if (!filtered || filtered.length === 0) {
+        gtkGrid.innerHTML = `<div class="gtk-status">Belum ada data GTK pada kategori ini.</div>`;
+        return;
+      }
+
+      gtkGrid.innerHTML = filtered.map(item => `
+        <div class="gtk-card" data-role="${item.kategori}">
+          <div class="gtk-photo-wrap">
+            <img
+              src="${item.foto_url || 'https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'}"
+              alt="${item.nama}"
+              onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'"
+            >
+          </div>
+          <div class="gtk-info">
+            <span class="gtk-badge">${getBadgeLabel(item.kategori)}</span>
+            <h3>${item.nama}</h3>
+            <p>${item.jabatan}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadGtkData() {
+      const { data, error } = await supabase
+        .from("gtk")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: true });
+
+      if (error) {
+        gtkGrid.innerHTML = `<div class="gtk-status" style="color:#DC2626;">Gagal memuat data GTK: ${error.message}</div>`;
+        return;
+      }
+
+      allGtkData = data || [];
+      renderGtkCards("all");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderGtkCards(btn.dataset.role);
+      });
+    });
+
+    loadGtkData();
   </script>
 </body>
 </html>
