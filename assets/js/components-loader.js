@@ -1,4 +1,4 @@
-import { supabase } from "./supabase-config.js";
+﻿import { supabase } from "./supabase-config.js";
 
 async function loadComponent(id, file) {
   const el = document.getElementById(id);
