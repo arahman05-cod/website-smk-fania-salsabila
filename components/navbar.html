@@ -56,7 +56,8 @@
     font-size: 0.7rem;
     transition: transform 0.25s ease;
   }
-  .nav-dropdown:hover .dropdown-arrow {
+  .nav-dropdown:hover .dropdown-arrow,
+  .nav-dropdown.open .dropdown-arrow {
     transform: rotate(180deg);
   }
   .dropdown-menu {
@@ -78,7 +79,8 @@
     z-index: 999;
   }
   .nav-dropdown:hover .dropdown-menu,
-  .nav-dropdown:focus-within .dropdown-menu {
+  .nav-dropdown:focus-within .dropdown-menu,
+  .nav-dropdown.open .dropdown-menu {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
@@ -101,6 +103,21 @@
     background: #EFF6FF;
     color: #0D47A1 !important;
     font-weight: 600;
+  }
+  .btn-login-nav {
+    border: 1.5px solid #0D47A1;
+    color: #0D47A1 !important;
+    padding: 6px 14px !important;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    display: inline-block;
+  }
+  .btn-login-nav:hover {
+    background: #0D47A1;
+    color: #FFFFFF !important;
   }
 
   /* === RESPONSIF KHUSUS HP === */
@@ -141,10 +158,12 @@
       min-width: 190px;
     }
     .nav-dropdown:hover .dropdown-menu,
-    .nav-dropdown:focus-within .dropdown-menu {
+    .nav-dropdown:focus-within .dropdown-menu,
+    .nav-dropdown.open .dropdown-menu {
       transform: translateX(-50%) translateY(0);
     }
-    .btn-ppdb {
+    .btn-ppdb,
+    .btn-login-nav {
       padding: 6px 12px !important;
       font-size: 0.82rem !important;
     }
