@@ -289,7 +289,7 @@
   <section class="sambutan-section" id="sambutan">
     <div class="sambutan-card">
       <div class="sambutan-photo" style="border:none; padding:0;">
-        <img id="home-kepsek-foto" src="assets/img/kepsek.jpg" alt="Kepala SMKS Kesehatan Fania Salsabila" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:2.5rem;&quot;>👨‍⚕️</span><span style=&quot;margin-top:8px; font-size:0.85rem;&quot;>Foto Kepala Sekolah</span>';">
+        <img id="home-kepsek-foto" alt="Kepala SMKS Kesehatan Fania Salsabila" style="display:none; width:100%; height:100%; object-fit:cover; border-radius:12px;">👨‍⚕️</span><span style=&quot;margin-top:8px; font-size:0.85rem;&quot;>Foto Kepala Sekolah</span>';">
       </div>
       <div class="sambutan-body">
         <span class="badge-resmi">Sambutan Resmi</span>
@@ -450,6 +450,8 @@
         if (imgEl) {
           imgEl.src = photoData.image_url || photoData.url || photoData.public_url;
           imgEl.style.display = "block";
+          const ph = imgEl.parentElement.querySelector(".kepsek-placeholder");
+          if (ph) ph.style.display = "none";
         }
       }
     }
