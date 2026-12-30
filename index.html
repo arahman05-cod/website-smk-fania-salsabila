@@ -437,6 +437,21 @@
       if (data.nama_kepsek) {
         document.getElementById("home-kepsek-nama").textContent = data.nama_kepsek;
       }
+
+      // Ambil URL Foto Kepala Sekolah dari tabel website_photos (key: "kepsek")
+      const { data: photoData } = await supabase
+        .from("website_photos")
+        .select("*")
+        .eq("photo_key", "kepsek")
+        .single();
+
+      if (photoData && (photoData.image_url || photoData.url || photoData.public_url)) {
+        const imgEl = document.getElementById("home-kepsek-foto");
+        if (imgEl) {
+          imgEl.src = photoData.image_url || photoData.url || photoData.public_url;
+          imgEl.style.display = "block";
+        }
+      }
     }
 
     loadHomeSambutan();
