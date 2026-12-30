@@ -254,7 +254,7 @@
       <form id="login-form">
         <div class="form-group">
           <label for="username">Username</label>
-          <input type="text" id="username" placeholder="Masukkan username" required>
+          <input type="email" id="username" placeholder="Masukkan email admin" required>
         </div>
         <div class="form-group">
           <label for="password">Password</label>
@@ -848,8 +848,14 @@
       e.preventDefault();
       const user = document.getElementById("username").value.trim();
       const pass = document.getElementById("password").value.trim();
-      if (user === "smkfania" && pass === "smkfania2009") {
-        localStorage.setItem("cms_logged_in", "true");
+      supabase.auth.signInWithPassword({ email: user, password: pass }).then(({ data, error }) => {
+        if (error) {
+          alert("Login gagal: " + error.message);
+          return;
+        }
+        checkAuth();
+      });
+      if (false) {
             // === MANAJEMEN VIDEO KEGIATAN (TABEL video_kegiatan) ===
     const videoForm = document.getElementById("video-form");
     const btnSimpanVideo = document.getElementById("btn-simpan-video");
@@ -917,7 +923,7 @@
     });
 
     btnLogout.addEventListener("click", function () {
-      localStorage.removeItem("cms_logged_in");
+      supabase.auth.signOut().then(() => { localStorage.removeItem("cms_logged_in"); location.reload(); });
           // === MANAJEMEN VIDEO KEGIATAN (TABEL video_kegiatan) ===
     const videoForm = document.getElementById("video-form");
     const btnSimpanVideo = document.getElementById("btn-simpan-video");
