@@ -773,6 +773,7 @@
 
   <script type="module">
     import { supabase } from "./assets/js/supabase-config.js";
+    window.supabase = supabase;
 
     const loginSection = document.getElementById("login-section");
     const dashboardSection = document.getElementById("dashboard-section");
