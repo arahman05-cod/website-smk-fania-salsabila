@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -636,6 +636,42 @@
           <button type="submit" id="btn-simpan-dapodik" class="btn-primary">Simpan Data Dapodik</button>
         </form>
       </div>
+          <!-- SECTION 10: KELOLA VIDEO KEGIATAN -->
+      <div class="cms-card">
+        <h2>Kelola Galeri Video Kegiatan (YouTube)</h2>
+        <p class="cms-subtitle">Tempel link YouTube biasa (watch, youtu.be, atau Shorts). Video akan otomatis tampil di halaman <code>galeri.html#video</code>.</p>
+        <form id="video-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+              <label for="vid-judul">Judul Video</label>
+              <input type="text" id="vid-judul" placeholder="Contoh: Praktik Lab Keperawatan 2026" required>
+            </div>
+            <div class="form-group">
+              <label for="vid-url">Link YouTube</label>
+              <input type="url" id="vid-url" placeholder="https://youtu.be/..." required>
+            </div>
+            <div class="form-group">
+              <label for="vid-urutan">Nomor Urut Tampil</label>
+              <input type="number" id="vid-urutan" value="10" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="vid-desk">Deskripsi Singkat (opsional)</label>
+            <input type="text" id="vid-desk" placeholder="Keterangan singkat kegiatan...">
+          </div>
+          <button type="submit" id="btn-simpan-video" class="btn-primary">+ Tambah Video</button>
+        </form>
+        <div class="table-wrap" style="margin-top: 20px;">
+          <table>
+            <thead>
+              <tr><th>Judul</th><th>Urut</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="video-admin-list">
+              <tr><td colspan="3" style="text-align:center; color:#64748B;">Memuat daftar video...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -703,6 +739,7 @@
         renderGtkAdmin();
         renderUnduhanAdmin();
         loadDapodikAdmin();
+        renderVideoAdmin();
       } else {
         loginSection.style.display = "flex";
         dashboardSection.style.display = "none";
@@ -715,7 +752,67 @@
       const pass = document.getElementById("password").value.trim();
       if (user === "smkfania" && pass === "smkfania2009") {
         localStorage.setItem("cms_logged_in", "true");
-        checkAuth();
+            // === MANAJEMEN VIDEO KEGIATAN (TABEL video_kegiatan) ===
+    const videoForm = document.getElementById("video-form");
+    const btnSimpanVideo = document.getElementById("btn-simpan-video");
+    const videoAdminList = document.getElementById("video-admin-list");
+
+    async function renderVideoAdmin() {
+      const { data, error } = await supabase
+        .from("video_kegiatan")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        videoAdminList.innerHTML = `<tr><td colspan="3" style="color:#DC2626;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        videoAdminList.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#64748B;">Belum ada video.</td></tr>`;
+        return;
+      }
+
+      videoAdminList.innerHTML = data.map(v => `
+        <tr>
+          <td><a href="${v.youtube_url}" target="_blank" rel="noopener"><strong>${v.judul}</strong></a></td>
+          <td>${v.urutan ?? 10}</td>
+          <td><button type="button" class="btn-danger" data-del-video="${v.id}">Hapus</button></td>
+        </tr>
+      `).join("");
+
+      videoAdminList.querySelectorAll("[data-del-video]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus video ini?")) return;
+          const { error: delErr } = await supabase.from("video_kegiatan").delete().eq("id", btn.dataset.delVideo);
+          if (delErr) alert("Gagal menghapus: " + delErr.message);
+          else renderVideoAdmin();
+        });
+      });
+    }
+
+    if (videoForm) {
+      videoForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btnSimpanVideo.disabled = true;
+        btnSimpanVideo.textContent = "Menyimpan...";
+        const payload = {
+          judul: document.getElementById("vid-judul").value.trim(),
+          youtube_url: document.getElementById("vid-url").value.trim(),
+          urutan: parseInt(document.getElementById("vid-urutan").value, 10) || 10,
+          deskripsi: document.getElementById("vid-desk").value.trim()
+        };
+        const { error } = await supabase.from("video_kegiatan").insert(payload);
+        btnSimpanVideo.disabled = false;
+        btnSimpanVideo.textContent = "+ Tambah Video";
+        if (error) { alert("Gagal menyimpan video: " + error.message); return; }
+        videoForm.reset();
+        document.getElementById("vid-urutan").value = 10;
+        renderVideoAdmin();
+        alert("Video kegiatan berhasil ditambahkan!");
+      });
+    }
+    checkAuth();
       } else {
         alert("Username atau password salah!");
       }
@@ -723,7 +820,67 @@
 
     btnLogout.addEventListener("click", function () {
       localStorage.removeItem("cms_logged_in");
-      checkAuth();
+          // === MANAJEMEN VIDEO KEGIATAN (TABEL video_kegiatan) ===
+    const videoForm = document.getElementById("video-form");
+    const btnSimpanVideo = document.getElementById("btn-simpan-video");
+    const videoAdminList = document.getElementById("video-admin-list");
+
+    async function renderVideoAdmin() {
+      const { data, error } = await supabase
+        .from("video_kegiatan")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        videoAdminList.innerHTML = `<tr><td colspan="3" style="color:#DC2626;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        videoAdminList.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#64748B;">Belum ada video.</td></tr>`;
+        return;
+      }
+
+      videoAdminList.innerHTML = data.map(v => `
+        <tr>
+          <td><a href="${v.youtube_url}" target="_blank" rel="noopener"><strong>${v.judul}</strong></a></td>
+          <td>${v.urutan ?? 10}</td>
+          <td><button type="button" class="btn-danger" data-del-video="${v.id}">Hapus</button></td>
+        </tr>
+      `).join("");
+
+      videoAdminList.querySelectorAll("[data-del-video]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus video ini?")) return;
+          const { error: delErr } = await supabase.from("video_kegiatan").delete().eq("id", btn.dataset.delVideo);
+          if (delErr) alert("Gagal menghapus: " + delErr.message);
+          else renderVideoAdmin();
+        });
+      });
+    }
+
+    if (videoForm) {
+      videoForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btnSimpanVideo.disabled = true;
+        btnSimpanVideo.textContent = "Menyimpan...";
+        const payload = {
+          judul: document.getElementById("vid-judul").value.trim(),
+          youtube_url: document.getElementById("vid-url").value.trim(),
+          urutan: parseInt(document.getElementById("vid-urutan").value, 10) || 10,
+          deskripsi: document.getElementById("vid-desk").value.trim()
+        };
+        const { error } = await supabase.from("video_kegiatan").insert(payload);
+        btnSimpanVideo.disabled = false;
+        btnSimpanVideo.textContent = "+ Tambah Video";
+        if (error) { alert("Gagal menyimpan video: " + error.message); return; }
+        videoForm.reset();
+        document.getElementById("vid-urutan").value = 10;
+        renderVideoAdmin();
+        alert("Video kegiatan berhasil ditambahkan!");
+      });
+    }
+    checkAuth();
     });
 
     // === MANAJEMEN FOTO (SUPABASE STORAGE + TABEL website_photos) ===
@@ -1342,6 +1499,66 @@
       });
     }
 
+        // === MANAJEMEN VIDEO KEGIATAN (TABEL video_kegiatan) ===
+    const videoForm = document.getElementById("video-form");
+    const btnSimpanVideo = document.getElementById("btn-simpan-video");
+    const videoAdminList = document.getElementById("video-admin-list");
+
+    async function renderVideoAdmin() {
+      const { data, error } = await supabase
+        .from("video_kegiatan")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        videoAdminList.innerHTML = `<tr><td colspan="3" style="color:#DC2626;">Gagal memuat: ${error.message}</td></tr>`;
+        return;
+      }
+      if (!data || data.length === 0) {
+        videoAdminList.innerHTML = `<tr><td colspan="3" style="text-align:center; color:#64748B;">Belum ada video.</td></tr>`;
+        return;
+      }
+
+      videoAdminList.innerHTML = data.map(v => `
+        <tr>
+          <td><a href="${v.youtube_url}" target="_blank" rel="noopener"><strong>${v.judul}</strong></a></td>
+          <td>${v.urutan ?? 10}</td>
+          <td><button type="button" class="btn-danger" data-del-video="${v.id}">Hapus</button></td>
+        </tr>
+      `).join("");
+
+      videoAdminList.querySelectorAll("[data-del-video]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Hapus video ini?")) return;
+          const { error: delErr } = await supabase.from("video_kegiatan").delete().eq("id", btn.dataset.delVideo);
+          if (delErr) alert("Gagal menghapus: " + delErr.message);
+          else renderVideoAdmin();
+        });
+      });
+    }
+
+    if (videoForm) {
+      videoForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        btnSimpanVideo.disabled = true;
+        btnSimpanVideo.textContent = "Menyimpan...";
+        const payload = {
+          judul: document.getElementById("vid-judul").value.trim(),
+          youtube_url: document.getElementById("vid-url").value.trim(),
+          urutan: parseInt(document.getElementById("vid-urutan").value, 10) || 10,
+          deskripsi: document.getElementById("vid-desk").value.trim()
+        };
+        const { error } = await supabase.from("video_kegiatan").insert(payload);
+        btnSimpanVideo.disabled = false;
+        btnSimpanVideo.textContent = "+ Tambah Video";
+        if (error) { alert("Gagal menyimpan video: " + error.message); return; }
+        videoForm.reset();
+        document.getElementById("vid-urutan").value = 10;
+        renderVideoAdmin();
+        alert("Video kegiatan berhasil ditambahkan!");
+      });
+    }
     checkAuth();
     // === MANAJEMEN DATA DAPODIK (TABEL data_dapodik) ===
     const dapodikForm = document.getElementById("dapodik-form");
