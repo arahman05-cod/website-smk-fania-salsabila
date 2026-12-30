@@ -1,41 +1,125 @@
-<section class="hero-split" style="position: relative; width: 100%; min-height: 410px; display: grid; grid-template-columns: 1fr 1.15fr 1fr; background: #0D47A1; overflow: hidden;">
+<style>
+  .hero-split {
+    position: relative;
+    width: 100%;
+    max-width: 1200px; /* Membatasi lebar agar sejajar rapi dengan Navbar di desktop */
+    margin: 0 auto;
+    min-height: 380px;
+    max-height: 460px;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    background: #0D47A1;
+    overflow: hidden;
+    border-radius: 0 0 12px 12px;
+  }
+  .hero-img-col {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-img-col img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-grad-left {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(13, 71, 161, 0) 55%, #0D47A1 100%);
+  }
+  .hero-grad-right {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, rgba(13, 71, 161, 0) 55%, #0D47A1 100%);
+  }
+  .hero-center-col {
+    background: #0D47A1;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 32px 24px;
+    z-index: 2;
+  }
+  .hero-center-col h1 {
+    font-size: 1.95rem;
+    line-height: 1.25;
+    margin: 0 0 12px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .hero-center-col p {
+    font-size: 0.9rem;
+    margin: 0 0 22px;
+    opacity: 0.92;
+    color: #E2E8F0;
+  }
+  .hero-cta-group {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-cta-group a {
+    padding: 11px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
 
+  /* === RESPONSIF KHUSUS HP / TABLET === */
+  @media (max-width: 768px) {
+    .hero-split {
+      grid-template-columns: 1fr;
+      max-height: none;
+      border-radius: 0;
+    }
+    .hero-img-col {
+      height: 200px;
+    }
+    .hero-grad-left,
+    .hero-grad-right {
+      display: none;
+    }
+    .hero-center-col {
+      text-align: center;
+      padding: 28px 16px;
+    }
+    .hero-center-col h1 {
+      font-size: 1.55rem;
+    }
+    .hero-cta-group {
+      justify-content: center;
+    }
+  }
+</style>
+
+<section class="hero-split">
   <!-- Kolom Kiri: Foto Gedung Sekolah (dari Supabase) -->
-  <div style="position: relative; overflow: hidden;">
-    <img 
-      src="assets/img/hero-gedung.jpg" 
-      alt="Gedung SMKS Kesehatan Fania Salsabila" 
-      style="width: 100%; height: 100%; object-fit: cover; display: block;"
-    >
-    <!-- Gradasi halus menyatu ke biru tengah -->
-    <div style="position: absolute; inset: 0; background: linear-gradient(to right, rgba(13,71,161,0) 60%, #0D47A1 100%);"></div>
+  <div class="hero-img-col">
+    <img src="assets/img/hero-gedung.jpg" alt="Gedung SMKS Kesehatan Fania Salsabila">
+    <div class="hero-grad-left"></div>
   </div>
 
   <!-- Kolom Tengah: Teks Utama -->
-  <div style="background: #0D47A1; color: #FFFFFF; display: flex; flex-direction: column; justify-content: center; padding: 36px 28px; z-index: 2;">
-    <h1 style="font-size: 2.05rem; line-height: 1.25; margin: 0 0 12px; font-weight: 800; color: #FFFFFF;">
+  <div class="hero-center-col">
+    <h1>
       Mencetak Tenaga Kesehatan<br>Unggul, Kompeten &amp;<br>Berakhlak Mulia
     </h1>
-    <p style="font-size: 0.9rem; margin: 0 0 22px; opacity: 0.92; color: #E2E8F0;">
+    <p>
       SMKS Kesehatan Fania Salsabila Kota Jambi - Terakreditasi • NPSN: 10506165
     </p>
-    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <a href="spmb-fania-salsabila/index.html" class="btn-yellow" style="padding: 11px 20px; border-radius: 6px; font-weight: 700; text-decoration: none;">Daftar PPDB Online</a>
-      <a href="#jurusan" class="btn-white-outline" style="padding: 11px 20px; border-radius: 6px; font-weight: 700; text-decoration: none;">Jelajahi Program</a>
+    <div class="hero-cta-group">
+      <a href="spmb-fania-salsabila/index.html" class="btn-yellow">Daftar PPDB Online</a>
+      <a href="#jurusan" class="btn-white-outline">Jelajahi Program</a>
     </div>
   </div>
 
   <!-- Kolom Kanan: Foto Praktik Siswa (dari Supabase) -->
-  <div style="position: relative; overflow: hidden;">
-    <img 
-      src="assets/img/hero-praktik.jpg" 
-      alt="Praktik Siswa SMKS Kesehatan Fania Salsabila" 
-      style="width: 100%; height: 100%; object-fit: cover; display: block;"
-    >
-    <!-- Gradasi halus menyatu ke biru tengah -->
-    <div style="position: absolute; inset: 0; background: linear-gradient(to left, rgba(13,71,161,0) 60%, #0D47A1 100%);"></div>
+  <div class="hero-img-col">
+    <img src="assets/img/hero-praktik.jpg" alt="Praktik Siswa SMKS Kesehatan Fania Salsabila">
+    <div class="hero-grad-right"></div>
   </div>
-
 </section>
 
 <!-- 4 Kotak Keunggulan di bawah Hero -->
