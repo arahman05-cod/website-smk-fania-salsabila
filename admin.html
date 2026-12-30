@@ -854,8 +854,7 @@
           alert("Login gagal: " + error.message);
           return;
         }
-        checkAuth();
-      });
+        localStorage.setItem('cms_logged_in', 'true'); checkAuth(); });
       if (false) {
             // === MANAJEMEN VIDEO KEGIATAN (TABEL video_kegiatan) ===
     const videoForm = document.getElementById("video-form");
@@ -985,8 +984,7 @@
         alert("Video kegiatan berhasil ditambahkan!");
       });
     }
-    checkAuth();
-    });
+    localStorage.setItem('cms_logged_in', 'true'); checkAuth(); });
 
     // === MANAJEMEN FOTO (SUPABASE STORAGE + TABEL website_photos) ===
     async function renderPhotoSlots() {
