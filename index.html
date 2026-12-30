@@ -365,6 +365,7 @@
     <script type="module" src="assets/js/components-loader.js"></script>
   <script type="module">
     import { supabase } from "./assets/js/supabase-config.js";
+    window.supabase = supabase;
 
     async function loadHomeStats() {
       const { count: gtkCount } = await supabase
@@ -471,9 +472,9 @@
   <script>
     // Muat Keunggulan Sekolah & Testimoni Alumni dari Supabase
     async function loadHomeKeunggulanDanTestimoni() {
-      if (typeof supabase === "undefined") return;
+      if (typeof window.supabase === "undefined") return;
       try {
-        const { data: unggulan } = await supabase.from("keunggulan_sekolah").select("*").order("urutan", { ascending: true });
+        const { data: unggulan } = await window.supabase.from("keunggulan_sekolah").select("*").order("urutan", { ascending: true });
         if (unggulan && unggulan.length > 0) {
           const colors = ["#0b4ca6", "#f5b400", "#0b8a42"];
           const el = document.getElementById("home-keunggulan-list");
@@ -488,7 +489,7 @@
           }
         }
 
-        const { data: testi } = await supabase.from("testimoni_alumni").select("*").order("urutan", { ascending: true });
+        const { data: testi } = await window.supabase.from("testimoni_alumni").select("*").order("urutan", { ascending: true });
         if (testi && testi.length > 0) {
           const elT = document.getElementById("home-testimoni-list");
           if (elT) {
