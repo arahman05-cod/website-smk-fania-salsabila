@@ -158,7 +158,23 @@
     .nh-more a:hover { background: #0B3A82; }
     @media (max-width: 900px) { .news-home-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 640px) { .stats-wrap, .news-home-grid { grid-template-columns: 1fr; } }
+      /* === TOMBOL WHATSAPP MELAYANG === */
+    .wa-float {
+      position: fixed; right: 20px; bottom: 20px; z-index: 999;
+      background: #25D366; color: #FFF; font-weight: 700; font-size: 0.92rem;
+      padding: 12px 18px; border-radius: 99px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .wa-float:hover { background: #1EBE5D; transform: translateY(-2px); }
   </style>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
+  <meta name="description" content="SMKS Kesehatan Fania Salsabila Kota Jambi - Sekolah Menengah Kejuruan Kesehatan unggulan dengan program Keperawatan, Farmasi Klinis, dan TLM.">
+  <meta property="og:title" content="SMKS Kesehatan Fania Salsabila Kota Jambi">
+  <meta property="og:description" content="Pusat informasi resmi, profil, program keahlian, berita, galeri, dan PPDB SMKS Kesehatan Fania Salsabila Kota Jambi.">
+  <meta property="og:image" content="assets/img/logo.png">
+  <meta property="og:type" content="website">
 </head>
 <body>
 
@@ -327,5 +343,8 @@
     loadHomeStats();
     loadHomeNews();
   </script>
+  <a href="https://wa.me/6285377377364?text=Halo%20Admin%20SMKS%20Kesehatan%20Fania%20Salsabila%2C%20saya%20ingin%20bertanya%20seputar%20sekolah%2FPPDB." target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp">
+    <span>💬</span> Chat Admin PPDB
+  </a>
 </body>
 </html>
