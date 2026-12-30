@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pusat Unduhan | SMKS Kesehatan Fania Salsabila Kota Jambi</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, #0D47A1 0%, #1565C0 65%, #1E88E5 100%);
+      color: #FFFFFF;
+      padding: 44px 16px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+    .page-header p {
+      font-size: 0.95rem;
+      color: #E3F2FD;
+      margin: 0 auto;
+      max-width: 680px;
+    }
+    .unduhan-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 16px 60px;
+    }
+    .unduhan-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .unduhan-filter button {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .unduhan-filter button:hover,
+    .unduhan-filter button.active {
+      background: #1565C0;
+      border-color: #1565C0;
+      color: #FFFFFF;
+    }
+    .unduhan-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .doc-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .doc-card:hover {
+      transform: translateY(-3px);
+      border-color: #1565C0;
+    }
+    .doc-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 10px;
+      background: #EFF6FF;
+      color: #1565C0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    .doc-body {
+      flex: 1;
+    }
+    .doc-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .doc-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #1565C0;
+      background: #EFF6FF;
+      padding: 3px 10px;
+      border-radius: 12px;
+    }
+    .doc-format {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #64748B;
+    }
+    .doc-body h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+    .doc-body p {
+      font-size: 0.85rem;
+      color: #475569;
+      margin: 0 0 14px;
+      line-height: 1.5;
+    }
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      background: #1565C0;
+      color: #FFFFFF;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: background 0.2s ease;
+    }
+    .btn-download:hover {
+      background: #0D47A1;
+    }
+    .doc-status {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: #64748B;
+      padding: 36px 16px;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 768px) {
+      .unduhan-list {
+        grid-template-columns: 1fr;
+      }
+      .doc-card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="topbar-placeholder"></div>
+  <div id="navbar-placeholder"></div>
+
+  <header class="page-header">
+    <h1>Pusat Unduhan &amp; Dokumen Resmi</h1>
+    <p>Unduh brosur pendaftaran, kalender akademik, panduan, dan tata tertib resmi SMKS Kesehatan Fania Salsabila Kota Jambi</p>
+  </header>
+
+  <main class="unduhan-section">
+    <div class="unduhan-filter">
+      <button class="active" data-cat="all">Semua Dokumen</button>
+      <button data-cat="ppdb">PPDB / SPMB</button>
+      <button data-cat="akademik">Akademik &amp; PKL</button>
+      <button data-cat="peraturan">Peraturan &amp; Profil</button>
+    </div>
+
+    <div class="unduhan-list" id="unduhanList">
+      <div class="doc-status">Memuat dokumen resmi...</div>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script type="module" src="assets/js/components-loader.js"></script>
+  <script type="module">
+    import { supabase } from "./assets/js/supabase-config.js";
+
+    const unduhanList = document.getElementById("unduhanList");
+    const filterButtons = document.querySelectorAll(".unduhan-filter button");
+    let allDocs = [];
+
+    function getCategoryLabel(cat) {
+      if (cat === "ppdb") return "PPDB / SPMB";
+      if (cat === "akademik") return "Akademik & PKL";
+      return "Peraturan & Profil";
+    }
+
+    function getCategoryIcon(cat) {
+      if (cat === "ppdb") return "📄";
+      if (cat === "akademik") return "📅";
+      return "📘";
+    }
+
+    function renderDocs(filterCat = "all") {
+      const filtered = filterCat === "all"
+        ? allDocs
+        : allDocs.filter(doc => doc.kategori === filterCat);
+
+      if (!filtered || filtered.length === 0) {
+        unduhanList.innerHTML = `<div class="doc-status">Belum ada dokumen pada kategori ini.</div>`;
+        return;
+      }
+
+      unduhanList.innerHTML = filtered.map(doc => `
+        <div class="doc-card" data-cat="${doc.kategori}">
+          <div class="doc-icon">${getCategoryIcon(doc.kategori)}</div>
+          <div class="doc-body">
+            <div class="doc-meta">
+              <span class="doc-badge">${getCategoryLabel(doc.kategori)}</span>
+              <span class="doc-format">${doc.label_format || "PDF"}</span>
+            </div>
+            <h3>${doc.judul}</h3>
+            <p>${doc.deskripsi || ""}</p>
+            <a href="${doc.file_url}" target="_blank" rel="noopener" class="btn-download">⬇ Unduh Dokumen</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function loadDocs() {
+      const { data, error } = await supabase
+        .from("unduhan")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        unduhanList.innerHTML = `<div class="doc-status" style="color:#DC2626;">Gagal memuat dokumen: ${error.message}</div>`;
+        return;
+      }
+
+      allDocs = data || [];
+      renderDocs("all");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderDocs(btn.dataset.cat);
+      });
+    });
+
+    loadDocs();
+  </script>
+</body>
+</html>
