@@ -168,6 +168,48 @@
       transition: transform 0.2s ease, background 0.2s ease;
     }
     .wa-float:hover { background: #1EBE5D; transform: translateY(-2px); }
+      /* === SAMBUTAN KEPALA SEKOLAH === */
+    .sambutan-section { max-width: 1140px; margin: 56px auto; padding: 0 16px; }
+    .sambutan-card {
+      background: #FFF; border: 1px solid #E2E8F0; border-radius: 16px;
+      padding: 36px; display: grid; grid-template-columns: 260px 1fr; gap: 36px;
+      align-items: center; box-shadow: 0 8px 24px rgba(15,23,42,.05);
+    }
+    .sambutan-photo {
+      width: 100%; aspect-ratio: 3/4; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(135deg, #EFF6FF, #E0F2FE);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #0D47A1; font-weight: 700; text-align: center; border: 2px dashed #BFDBFE;
+    }
+    .sambutan-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sambutan-body .badge-resmi {
+      display: inline-block; background: #E0F2FE; color: #0369A1;
+      font-size: 0.78rem; font-weight: 700; padding: 4px 12px; border-radius: 99px; margin-bottom: 12px;
+    }
+    .sambutan-body h2 { font-size: 1.7rem; font-weight: 800; color: #0D47A1; margin: 0 0 14px; }
+    .sambutan-body p { color: #334155; line-height: 1.75; font-size: 0.96rem; margin: 0 0 14px; }
+    .sambutan-sign { margin-top: 18px; border-top: 1px solid #E2E8F0; padding-top: 14px; }
+    .sambutan-sign strong { display: block; color: #0F172A; font-size: 1rem; }
+    .sambutan-sign span { color: #64748B; font-size: 0.86rem; }
+
+    /* === MITRA DUDI / FASILITAS KESEHATAN === */
+    .mitra-section { background: #F8FAFC; padding: 52px 16px; border-top: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0; }
+    .mitra-wrap { max-width: 1140px; margin: 0 auto; text-align: center; }
+    .mitra-wrap h2 { font-size: 1.65rem; font-weight: 800; color: #0D47A1; margin: 0 0 8px; }
+    .mitra-wrap p { color: #64748B; font-size: 0.94rem; margin: 0 0 28px; }
+    .mitra-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .mitra-item {
+      background: #FFF; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 20px 14px; font-weight: 700; color: #1E293B; font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(15,23,42,.03);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .mitra-item span.ico { font-size: 1.6rem; }
+    @media (max-width: 820px) {
+      .sambutan-card { grid-template-columns: 1fr; text-align: center; padding: 24px; }
+      .sambutan-photo { max-width: 240px; margin: 0 auto; }
+      .mitra-grid { grid-template-columns: repeat(2, 1fr); }
+    }
   </style>
   <link rel="icon" type="image/png" href="assets/img/logo.png">
   <meta name="description" content="SMKS Kesehatan Fania Salsabila Kota Jambi - Sekolah Menengah Kejuruan Kesehatan unggulan dengan program Keperawatan, Farmasi Klinis, dan TLM.">
@@ -243,7 +285,41 @@
     </div>
   </section>
 
-    <!-- STATISTIK RINGKAS -->
+      <!-- SAMBUTAN KEPALA SEKOLAH -->
+  <section class="sambutan-section" id="sambutan">
+    <div class="sambutan-card">
+      <div class="sambutan-photo">
+        <span style="font-size:2.5rem;">👨‍⚕️</span>
+        <span style="margin-top:8px; font-size:0.85rem;">Foto Kepala Sekolah</span>
+      </div>
+      <div class="sambutan-body">
+        <span class="badge-resmi">Sambutan Resmi</span>
+        <h2>Sambutan Kepala Sekolah</h2>
+        <p>Assalamu’alaikum Warahmatullahi Wabarakatuh. Selamat datang di website resmi <strong>SMKS Kesehatan Fania Salsabila Kota Jambi</strong>. Website ini kami hadirkan sebagai sarana informasi terbuka, akurat, dan terpadu bagi siswa, orang tua, alumni, serta masyarakat luas.</p>
+        <p>Dengan dukungan kurikulum vokasi kesehatan, laboratorium praktik yang memadai, serta kerja sama bersama berbagai fasilitas kesehatan, kami berkomitmen mencetak lulusan yang kompeten, berakhlak mulia, dan siap berkarier di dunia kesehatan.</p>
+        <div class="sambutan-sign">
+          <strong>Kepala SMKS Kesehatan Fania Salsabila</strong>
+          <span>Kota Jambi</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MITRA DUDI / FASILITAS KESEHATAN -->
+  <section class="mitra-section" id="mitra-dudi">
+    <div class="mitra-wrap">
+      <h2>Mitra DUDI & Fasilitas Kesehatan</h2>
+      <p>Jejaring tempat Praktik Kerja Lapangan (PKL) dan penyerapan lulusan program keahlian kesehatan</p>
+      <div class="mitra-grid">
+        <div class="mitra-item"><span class="ico">🏥</span>Rumah Sakit Umum & Swasta</div>
+        <div class="mitra-item"><span class="ico">🩺</span>Puskesmas Kota Jambi</div>
+        <div class="mitra-item"><span class="ico">💊</span>Apotek & Instalasi Farmasi</div>
+        <div class="mitra-item"><span class="ico">🧪</span>Laboratorium Klinik Kesehatan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTIK RINGKAS -->
   <section class="stats-strip" id="statistik-ringkas">
     <div class="stats-wrap">
       <div class="stat-box">
