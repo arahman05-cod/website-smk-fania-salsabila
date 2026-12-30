@@ -678,6 +678,96 @@
           </table>
         </div>
       </div>
+    
+      <!-- MANAJEMEN KEUNGGULAN SEKOLAH -->
+      <section class="cms-card" style="margin-top: 24px;">
+        <h2 class="cms-title">⭐ Kelola Keunggulan Sekolah</h2>
+        <p class="cms-subtitle">Poin keunggulan yang ditampilkan di halaman beranda (tabel <code>keunggulan_sekolah</code>).</p>
+        <form id="form-keunggulan" style="display:grid; gap:12px; margin-bottom:20px;">
+          <div style="display:grid; grid-template-columns:100px 1fr 100px; gap:12px;">
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Ikon (Emoji)</label>
+              <input type="text" id="keunggulan-ikon" value="🏥" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; text-align:center;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Judul Keunggulan</label>
+              <input type="text" id="keunggulan-judul" placeholder="Contoh: Lab Praktik Standar Medis" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Urutan</label>
+              <input type="number" id="keunggulan-urutan" value="1" min="0" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Deskripsi Singkat</label>
+            <textarea id="keunggulan-deskripsi" rows="2" placeholder="Penjelasan singkat keunggulan..." required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;"></textarea>
+          </div>
+          <div>
+            <button type="submit" style="background:#0b4ca6; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer;">+ Tambah Keunggulan</button>
+          </div>
+        </form>
+        <div class="table-responsive">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th style="width:60px;">Ikon</th>
+                <th>Judul</th>
+                <th>Deskripsi</th>
+                <th style="width:60px;">Urut</th>
+                <th style="width:90px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-keunggulan">
+              <tr><td colspan="5" style="text-align:center; color:#64748b;">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MANAJEMEN TESTIMONI ALUMNI -->
+      <section class="cms-card" style="margin-top: 24px;">
+        <h2 class="cms-title">💬 Kelola Testimoni Alumni</h2>
+        <p class="cms-subtitle">Ulasan alumni yang ditampilkan di halaman beranda (tabel <code>testimoni_alumni</code>).</p>
+        <form id="form-testimoni" style="display:grid; gap:12px; margin-bottom:20px;">
+          <div style="display:grid; grid-template-columns:1fr 1fr 100px; gap:12px;">
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Nama Alumni / Angkatan</label>
+              <input type="text" id="testimoni-nama" placeholder="Contoh: Siti Aminah (Asisten Keperawatan)" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Status / Tempat Kerja / Kuliah</label>
+              <input type="text" id="testimoni-status" placeholder="Contoh: Perawat di RSUD Raden Mattaher" required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Urutan</label>
+              <input type="number" id="testimoni-urutan" value="1" min="0" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;">
+            </div>
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:4px;">Kutipan Testimoni</label>
+            <textarea id="testimoni-kutipan" rows="2" placeholder="Tulis pengalaman alumni..." required style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px;"></textarea>
+          </div>
+          <div>
+            <button type="submit" style="background:#0b8a42; color:#fff; border:none; padding:10px 20px; border-radius:8px; font-weight:600; cursor:pointer;">+ Tambah Testimoni</button>
+          </div>
+        </form>
+        <div class="table-responsive">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th>Nama Alumni</th>
+                <th>Status</th>
+                <th>Kutipan</th>
+                <th style="width:60px;">Urut</th>
+                <th style="width:90px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-testimoni">
+              <tr><td colspan="5" style="text-align:center; color:#64748b;">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1632,6 +1722,105 @@
       }
 
       alert("Data Dapodik berhasil diperbarui!");
+    });
+  </script>
+
+  <script>
+    // ===== CRUD KEUNGGULAN SEKOLAH & TESTIMONI ALUMNI =====
+    async function loadKeunggulanAdmin() {
+      const tbody = document.getElementById("tbody-keunggulan");
+      if (!tbody || typeof supabase === "undefined") return;
+      const { data, error } = await supabase.from("keunggulan_sekolah").select("*").order("urutan", { ascending: true });
+      if (error || !data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Belum ada data (atau tabel belum dibuat di Supabase).</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map(item => `
+        <tr>
+          <td style="text-align:center; font-size:1.3rem;">${item.ikon || "⭐"}</td>
+          <td><b>${item.judul}</b></td>
+          <td>${item.deskripsi}</td>
+          <td style="text-align:center;">${item.urutan ?? 0}</td>
+          <td><button type="button" onclick="hapusKeunggulan(${item.id})" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem;">Hapus</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function hapusKeunggulan(id) {
+      if (!confirm("Hapus poin keunggulan ini?")) return;
+      const { error } = await supabase.from("keunggulan_sekolah").delete().eq("id", id);
+      if (error) { alert("Gagal menghapus: " + error.message); return; }
+      loadKeunggulanAdmin();
+    }
+
+    async function loadTestimoniAdmin() {
+      const tbody = document.getElementById("tbody-testimoni");
+      if (!tbody || typeof supabase === "undefined") return;
+      const { data, error } = await supabase.from("testimoni_alumni").select("*").order("urutan", { ascending: true });
+      if (error || !data || data.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Belum ada data (atau tabel belum dibuat di Supabase).</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map(item => `
+        <tr>
+          <td><b>${item.nama_alumni}</b></td>
+          <td>${item.status_kerja}</td>
+          <td style="font-style:italic;">"${item.kutipan}"</td>
+          <td style="text-align:center;">${item.urutan ?? 0}</td>
+          <td><button type="button" onclick="hapusTestimoni(${item.id})" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem;">Hapus</button></td>
+        </tr>
+      `).join("");
+    }
+
+    async function hapusTestimoni(id) {
+      if (!confirm("Hapus testimoni alumni ini?")) return;
+      const { error } = await supabase.from("testimoni_alumni").delete().eq("id", id);
+      if (error) { alert("Gagal menghapus: " + error.message); return; }
+      loadTestimoniAdmin();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const fKeunggulan = document.getElementById("form-keunggulan");
+      if (fKeunggulan) {
+        fKeunggulan.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const payload = {
+            ikon: document.getElementById("keunggulan-ikon").value.trim() || "⭐",
+            judul: document.getElementById("keunggulan-judul").value.trim(),
+            deskripsi: document.getElementById("keunggulan-deskripsi").value.trim(),
+            urutan: parseInt(document.getElementById("keunggulan-urutan").value || "0", 10)
+          };
+          const { error } = await supabase.from("keunggulan_sekolah").insert([payload]);
+          if (error) { alert("Gagal menyimpan: " + error.message); return; }
+          fKeunggulan.reset();
+          document.getElementById("keunggulan-ikon").value = "🏥";
+          document.getElementById("keunggulan-urutan").value = "1";
+          loadKeunggulanAdmin();
+        });
+      }
+
+      const fTestimoni = document.getElementById("form-testimoni");
+      if (fTestimoni) {
+        fTestimoni.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const payload = {
+            nama_alumni: document.getElementById("testimoni-nama").value.trim(),
+            status_kerja: document.getElementById("testimoni-status").value.trim(),
+            kutipan: document.getElementById("testimoni-kutipan").value.trim(),
+            urutan: parseInt(document.getElementById("testimoni-urutan").value || "0", 10)
+          };
+          const { error } = await supabase.from("testimoni_alumni").insert([payload]);
+          if (error) { alert("Gagal menyimpan: " + error.message); return; }
+          fTestimoni.reset();
+          document.getElementById("testimoni-urutan").value = "1";
+          loadTestimoniAdmin();
+        });
+      }
+
+      setTimeout(() => {
+        loadKeunggulanAdmin();
+        loadTestimoniAdmin();
+      }, 600);
     });
   </script>
 </body>

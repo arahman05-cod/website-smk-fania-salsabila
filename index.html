@@ -467,5 +467,45 @@
   <a href="https://wa.me/6285377377364?text=Halo%20Admin%20SMKS%20Kesehatan%20Fania%20Salsabila%2C%20saya%20ingin%20bertanya%20seputar%20sekolah%2FPPDB." target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp">
     <span>💬</span> Chat Admin PPDB
   </a>
+
+  <script>
+    // Muat Keunggulan Sekolah & Testimoni Alumni dari Supabase
+    async function loadHomeKeunggulanDanTestimoni() {
+      if (typeof supabase === "undefined") return;
+      try {
+        const { data: unggulan } = await supabase.from("keunggulan_sekolah").select("*").order("urutan", { ascending: true });
+        if (unggulan && unggulan.length > 0) {
+          const colors = ["#0b4ca6", "#f5b400", "#0b8a42"];
+          const el = document.getElementById("home-keunggulan-list");
+          if (el) {
+            el.innerHTML = unggulan.map((item, idx) => `
+              <div style="background:#fff; padding:26px; border-radius:14px; box-shadow:0 4px 16px rgba(15,42,82,0.06); border-top:4px solid ${colors[idx % colors.length]};">
+                <div style="font-size:1.8rem; margin-bottom:10px;">${item.ikon || "⭐"}</div>
+                <h3 style="margin:0 0 8px; color:#0f2a52; font-size:1.1rem;">${item.judul}</h3>
+                <p style="margin:0; color:#526480; font-size:0.93rem; line-height:1.6;">${item.deskripsi}</p>
+              </div>
+            `).join("");
+          }
+        }
+
+        const { data: testi } = await supabase.from("testimoni_alumni").select("*").order("urutan", { ascending: true });
+        if (testi && testi.length > 0) {
+          const elT = document.getElementById("home-testimoni-list");
+          if (elT) {
+            elT.innerHTML = testi.map(item => `
+              <div style="background:#fff; padding:24px; border-radius:14px; box-shadow:0 4px 14px rgba(15,42,82,0.05);">
+                <p style="color:#334155; font-style:italic; font-size:0.93rem; line-height:1.6; margin:0 0 16px;">“${item.kutipan}”</p>
+                <div style="font-weight:700; color:#0f2a52; font-size:0.92rem;">${item.nama_alumni}</div>
+                <div style="color:#64748b; font-size:0.82rem;">${item.status_kerja}</div>
+              </div>
+            `).join("");
+          }
+        }
+      } catch (err) {
+        console.warn("Keunggulan/Testimoni memakai teks default:", err);
+      }
+    }
+    document.addEventListener("DOMContentLoaded", () => setTimeout(loadHomeKeunggulanDanTestimoni, 400));
+  </script>
 </body>
 </html>
