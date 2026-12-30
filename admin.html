@@ -1729,8 +1729,8 @@
     // ===== CRUD KEUNGGULAN SEKOLAH & TESTIMONI ALUMNI =====
     async function loadKeunggulanAdmin() {
       const tbody = document.getElementById("tbody-keunggulan");
-      if (!tbody || typeof supabase === "undefined") return;
-      const { data, error } = await supabase.from("keunggulan_sekolah").select("*").order("urutan", { ascending: true });
+      if (!tbody || typeof window.supabase === "undefined") return;
+      const { data, error } = await window.supabase.from("keunggulan_sekolah").select("*").order("urutan", { ascending: true });
       if (error || !data || data.length === 0) {
         tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Belum ada data (atau tabel belum dibuat di Supabase).</td></tr>';
         return;
@@ -1748,15 +1748,15 @@
 
     async function hapusKeunggulan(id) {
       if (!confirm("Hapus poin keunggulan ini?")) return;
-      const { error } = await supabase.from("keunggulan_sekolah").delete().eq("id", id);
+      const { error } = await window.supabase.from("keunggulan_sekolah").delete().eq("id", id);
       if (error) { alert("Gagal menghapus: " + error.message); return; }
       loadKeunggulanAdmin();
     }
 
     async function loadTestimoniAdmin() {
       const tbody = document.getElementById("tbody-testimoni");
-      if (!tbody || typeof supabase === "undefined") return;
-      const { data, error } = await supabase.from("testimoni_alumni").select("*").order("urutan", { ascending: true });
+      if (!tbody || typeof window.supabase === "undefined") return;
+      const { data, error } = await window.supabase.from("testimoni_alumni").select("*").order("urutan", { ascending: true });
       if (error || !data || data.length === 0) {
         tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b;">Belum ada data (atau tabel belum dibuat di Supabase).</td></tr>';
         return;
@@ -1774,7 +1774,7 @@
 
     async function hapusTestimoni(id) {
       if (!confirm("Hapus testimoni alumni ini?")) return;
-      const { error } = await supabase.from("testimoni_alumni").delete().eq("id", id);
+      const { error } = await window.supabase.from("testimoni_alumni").delete().eq("id", id);
       if (error) { alert("Gagal menghapus: " + error.message); return; }
       loadTestimoniAdmin();
     }
@@ -1790,7 +1790,7 @@
             deskripsi: document.getElementById("keunggulan-deskripsi").value.trim(),
             urutan: parseInt(document.getElementById("keunggulan-urutan").value || "0", 10)
           };
-          const { error } = await supabase.from("keunggulan_sekolah").insert([payload]);
+          const { error } = await window.supabase.from("keunggulan_sekolah").insert([payload]);
           if (error) { alert("Gagal menyimpan: " + error.message); return; }
           fKeunggulan.reset();
           document.getElementById("keunggulan-ikon").value = "🏥";
@@ -1809,7 +1809,7 @@
             kutipan: document.getElementById("testimoni-kutipan").value.trim(),
             urutan: parseInt(document.getElementById("testimoni-urutan").value || "0", 10)
           };
-          const { error } = await supabase.from("testimoni_alumni").insert([payload]);
+          const { error } = await window.supabase.from("testimoni_alumni").insert([payload]);
           if (error) { alert("Gagal menyimpan: " + error.message); return; }
           fTestimoni.reset();
           document.getElementById("testimoni-urutan").value = "1";
