@@ -266,6 +266,7 @@
     <header class="admin-header">
       <h1>Dashboard CMS (Online — Supabase) — SMKS Kesehatan Fania Salsabila</h1>
       <div class="admin-nav-actions">
+        <a href="unduhan.html" target="_blank">Halaman Unduhan ↗</a>
         <a href="index.html" target="_blank">Lihat Beranda ↗</a>
         <a href="profil.html" target="_blank">Halaman Profil ↗</a>
         <a href="berita.html" target="_blank">Halaman Berita ↗</a>
@@ -494,7 +495,65 @@
 
         <div class="photo-grid" id="gtk-admin-list">Memuat data GTK...</div>
       </div>
+<!-- SECTION 8: KELOLA PUSAT UNDUHAN / PDF -->
+      <div class="cms-card">
+        <h2>Kelola Pusat Unduhan &amp; Dokumen PDF</h2>
+        <p class="cms-subtitle">Upload file PDF (Brosur PPDB, Kalender Akademik, Tata Tertib, dll.) ke Supabase Storage (folder <code>unduhan/</code>) agar tampil otomatis di halaman <code>unduhan.html</code>.</p>
 
+        <form id="unduhan-form" style="margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+              <label for="u-judul">Judul Dokumen</label>
+              <input type="text" id="u-judul" placeholder="Contoh: Brosur SPMB 2027/2028" required>
+            </div>
+            <div class="form-group">
+              <label for="u-kategori">Kategori</label>
+              <select id="u-kategori" required>
+                <option value="ppdb">PPDB / SPMB</option>
+                <option value="akademik">Akademik &amp; PKL</option>
+                <option value="peraturan">Peraturan &amp; Profil</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="u-label">Label Format / Tahun</label>
+              <input type="text" id="u-label" placeholder="Contoh: PDF • 2027/2028" value="PDF" required>
+            </div>
+            <div class="form-group">
+              <label for="u-urutan">Nomor Urut Tampil</label>
+              <input type="number" id="u-urutan" value="10" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="u-deskripsi">Deskripsi Singkat</label>
+            <textarea id="u-deskripsi" rows="2" placeholder="Contoh: Informasi lengkap syarat pendaftaran dan rincian biaya..." required></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="u-file">Upload File PDF / Dokumen</label>
+            <input type="file" id="u-file" accept=".pdf,.doc,.docx,.xls,.xlsx" required>
+          </div>
+
+          <button type="submit" id="btn-simpan-unduhan" class="btn-primary">+ Upload &amp; Simpan Dokumen</button>
+        </form>
+
+        <div class="table-responsive">
+          <table class="cms-table">
+            <thead>
+              <tr>
+                <th>Judul</th>
+                <th>Kategori</th>
+                <th>Format</th>
+                <th>Urut</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="unduhan-admin-list">
+              <tr><td colspan="5" style="text-align:center;">Memuat daftar dokumen...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </main>
   </div>
 
