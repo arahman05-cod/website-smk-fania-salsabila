@@ -1742,14 +1742,14 @@
           <td><b>${item.judul}</b></td>
           <td>${item.deskripsi}</td>
           <td style="text-align:center;">${item.urutan ?? 0}</td>
-          <td><button type="button" onclick="hapusKeunggulan(${item.id})" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem;">Hapus</button></td>
+          <td><button type="button" class="btn-danger btn-hapus-keunggulan" data-id="${item.id}" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem;">Hapus</button></td>
         </tr>
       `).join("");
     }
 
-    async function hapusKeunggulan(id) {
+    window.hapusKeunggulan = async function hapusKeunggulan(id) {
       if (!confirm("Hapus poin keunggulan ini?")) return;
-      const { error } = await window.supabase.from("keunggulan_sekolah").delete().eq("id", id);
+      const { error } = await supabase.from("keunggulan_sekolah").delete().eq("id", id);
       if (error) { alert("Gagal menghapus: " + error.message); return; }
       loadKeunggulanAdmin();
     }
@@ -1768,14 +1768,14 @@
           <td>${item.status_kerja}</td>
           <td style="font-style:italic;">"${item.kutipan}"</td>
           <td style="text-align:center;">${item.urutan ?? 0}</td>
-          <td><button type="button" onclick="hapusTestimoni(${item.id})" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem;">Hapus</button></td>
+          <td><button type="button" class="btn-danger btn-hapus-testimoni" data-id="${item.id}" style="background:#dc2626; color:#fff; border:none; padding:6px 10px; border-radius:6px; cursor:pointer; font-size:0.8rem;">Hapus</button></td>
         </tr>
       `).join("");
     }
 
-    async function hapusTestimoni(id) {
+    window.hapusTestimoni = async function hapusTestimoni(id) {
       if (!confirm("Hapus testimoni alumni ini?")) return;
-      const { error } = await window.supabase.from("testimoni_alumni").delete().eq("id", id);
+      const { error } = await supabase.from("testimoni_alumni").delete().eq("id", id);
       if (error) { alert("Gagal menghapus: " + error.message); return; }
       loadTestimoniAdmin();
     }
@@ -1822,6 +1822,18 @@
         loadKeunggulanAdmin();
         loadTestimoniAdmin();
       }, 600);
+    });
+  </script>
+  <script>
+    document.addEventListener("click", async (e) => {
+      const btnK = e.target.closest(".btn-hapus-keunggulan");
+      if (btnK && typeof window.hapusKeunggulan === "function") {
+        window.hapusKeunggulan(btnK.dataset.id);
+      }
+      const btnT = e.target.closest(".btn-hapus-testimoni");
+      if (btnT && typeof window.hapusTestimoni === "function") {
+        window.hapusTestimoni(btnT.dataset.id);
+      }
     });
   </script>
 </body>
