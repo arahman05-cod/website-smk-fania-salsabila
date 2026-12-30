@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori GTK | SMKS Kesehatan Fania Salsabila Kota Jambi</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .page-header {
+      background: linear-gradient(135deg, #0D47A1 0%, #1565C0 65%, #1E88E5 100%);
+      color: #FFFFFF;
+      padding: 44px 16px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+    .page-header p {
+      font-size: 0.95rem;
+      color: #E3F2FD;
+      margin: 0 auto;
+      max-width: 680px;
+    }
+
+    .gtk-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 16px 60px;
+    }
+
+    /* Filter Kategori */
+    .gtk-filter {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .gtk-filter button {
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .gtk-filter button:hover,
+    .gtk-filter button.active {
+      background: #1565C0;
+      border-color: #1565C0;
+      color: #FFFFFF;
+    }
+
+    /* Grid Kartu GTK */
+    .gtk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+    .gtk-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .gtk-card:hover {
+      transform: translateY(-4px);
+      border-color: #1565C0;
+    }
+    .gtk-photo-wrap {
+      width: 100%;
+      height: 240px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    .gtk-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .gtk-info {
+      padding: 16px 14px;
+    }
+    .gtk-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #1565C0;
+      background: #EFF6FF;
+      padding: 4px 10px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .gtk-info h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 4px;
+      line-height: 1.3;
+    }
+    .gtk-info p {
+      font-size: 0.82rem;
+      color: #64748B;
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .gtk-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 520px) {
+      .gtk-grid {
+        grid-template-columns: 1fr;
+      }
+      .gtk-photo-wrap {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="topbar-placeholder"></div>
+  <div id="navbar-placeholder"></div>
+
+  <header class="page-header">
+    <h1>Guru &amp; Tenaga Kependidikan (GTK)</h1>
+    <p>Tenaga pendidik profesional, praktisi kesehatan, dan staf kependidikan SMKS Kesehatan Fania Salsabila Kota Jambi</p>
+  </header>
+
+  <main class="gtk-section">
+    <!-- Tombol Filter -->
+    <div class="gtk-filter">
+      <button class="active" onclick="filterGTK('all', this)">Semua</button>
+      <button onclick="filterGTK('pimpinan', this)">Pimpinan &amp; Kaprog</button>
+      <button onclick="filterGTK('guru', this)">Guru Produktif &amp; Umum</button>
+      <button onclick="filterGTK('tendik', this)">Tenaga Kependidikan</button>
+    </div>
+
+    <!-- Daftar GTK (Silakan sesuaikan nama, gelar, dan foto di folder assets/img/) -->
+    <div class="gtk-grid" id="gtkGrid">
+
+      <div class="gtk-card" data-role="pimpinan">
+        <div class="gtk-photo-wrap">
+          <img src="assets/img/kepsek.jpg" alt="Kepala Sekolah" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+Kepala+Sekolah'">
+        </div>
+        <div class="gtk-info">
+          <span class="gtk-badge">Pimpinan</span>
+          <h3>Kepala Sekolah</h3>
+          <p>Kepala SMKS Kesehatan Fania Salsabila</p>
+        </div>
+      </div>
+
+      <div class="gtk-card" data-role="pimpinan">
+        <div class="gtk-photo-wrap">
+          <img src="assets/img/guru-1.jpg" alt="Waka Kurikulum" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
+        </div>
+        <div class="gtk-info">
+          <span class="gtk-badge">Pimpinan</span>
+          <h3>Nama Waka Kurikulum</h3>
+          <p>Wakil Kepala Bidang Kurikulum</p>
+        </div>
+      </div>
+
+      <div class="gtk-card" data-role="pimpinan">
+        <div class="gtk-photo-wrap">
+          <img src="assets/img/guru-2.jpg" alt="Kaprog Keperawatan" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
+        </div>
+        <div class="gtk-info">
+          <span class="gtk-badge">Kaprog</span>
+          <h3>Nama Kaprog Keperawatan</h3>
+          <p>Ketua Program Asisten Keperawatan</p>
+        </div>
+      </div>
+
+      <div class="gtk-card" data-role="pimpinan">
+        <div class="gtk-photo-wrap">
+          <img src="assets/img/guru-3.jpg" alt="Kaprog Farmasi" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
+        </div>
+        <div class="gtk-info">
+          <span class="gtk-badge">Kaprog</span>
+          <h3>Nama Kaprog Farmasi</h3>
+          <p>Ketua Program Farmasi Klinis</p>
+        </div>
+      </div>
+
+      <div class="gtk-card" data-role="guru">
+        <div class="gtk-photo-wrap">
+          <img src="assets/img/guru-4.jpg" alt="Guru TLM" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+GTK'">
+        </div>
+        <div class="gtk-info">
+          <span class="gtk-badge">Guru Produktif</span>
+          <h3>Nama Guru TLM</h3>
+          <p>Teknologi Laboratorium Medik</p>
+        </div>
+      </div>
+
+      <div class="gtk-card" data-role="tendik">
+        <div class="gtk-photo-wrap">
+          <img src="assets/img/tendik-1.jpg" alt="Staf TU" onerror="this.src='https://placehold.co/300x360/EFF6FF/1565C0?text=Foto+Tendik'">
+        </div>
+        <div class="gtk-info">
+          <span class="gtk-badge">Tendik</span>
+          <h3>Nama Kepala TU</h3>
+          <p>Tata Usaha &amp; Administrasi</p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script type="module" src="assets/js/components-loader.js"></script>
+  <script>
+    function filterGTK(role, btn) {
+      document.querySelectorAll('.gtk-filter button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gtk-card').forEach(card => {
+        if (role === 'all' || card.dataset.role === role) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
