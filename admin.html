@@ -242,6 +242,7 @@
     .table-wrap a { color: #0D47A1; text-decoration: none; }
     .table-wrap a:hover { text-decoration: underline; }
   </style>
+  <link rel="icon" type="image/png" href="assets/img/logo.png">
 </head>
 <body>
 
@@ -1749,7 +1750,7 @@
 
     window.hapusKeunggulan = async function hapusKeunggulan(id) {
       if (!confirm("Hapus poin keunggulan ini?")) return;
-      const { error } = await supabase.from("keunggulan_sekolah").delete().eq("id", id);
+      const { error } = await window.supabase.from("keunggulan_sekolah").delete().eq("id", id);
       if (error) { alert("Gagal menghapus: " + error.message); return; }
       loadKeunggulanAdmin();
     }
@@ -1775,7 +1776,7 @@
 
     window.hapusTestimoni = async function hapusTestimoni(id) {
       if (!confirm("Hapus testimoni alumni ini?")) return;
-      const { error } = await supabase.from("testimoni_alumni").delete().eq("id", id);
+      const { error } = await window.supabase.from("testimoni_alumni").delete().eq("id", id);
       if (error) { alert("Gagal menghapus: " + error.message); return; }
       loadTestimoniAdmin();
     }
