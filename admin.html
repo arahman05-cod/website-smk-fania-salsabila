@@ -452,7 +452,46 @@
           <button type="submit" id="btn-simpan-profil" class="btn-primary">Simpan Perubahan Profil</button>
         </form>
       </div>
+<!-- SECTION 7: KELOLA GTK (GURU & TENAGA KEPENDIDIKAN) -->
+      <div class="cms-card">
+        <h2>Kelola Guru &amp; Tenaga Kependidikan (GTK)</h2>
+        <p class="cms-subtitle">Tambahkan data guru &amp; staf. Foto akan <b>dikompres otomatis</b> sebelum diupload ke Supabase Storage (folder <code>gtk/</code>) agar website tetap cepat.</p>
 
+        <form id="gtk-form" style="margin-bottom: 24px;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+              <label for="gtk-nama">Nama Lengkap &amp; Gelar</label>
+              <input type="text" id="gtk-nama" placeholder="Contoh: Ns. Siti Aminah, S.Kep." required>
+            </div>
+            <div class="form-group">
+              <label for="gtk-jabatan">Jabatan / Mata Pelajaran</label>
+              <input type="text" id="gtk-jabatan" placeholder="Contoh: Kaprog Asisten Keperawatan" required>
+            </div>
+            <div class="form-group">
+              <label for="gtk-kategori">Kategori</label>
+              <select id="gtk-kategori" required>
+                <option value="pimpinan">Pimpinan &amp; Kaprog</option>
+                <option value="guru">Guru Produktif &amp; Umum</option>
+                <option value="tendik">Tenaga Kependidikan</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gtk-urutan">Nomor Urut Tampil</label>
+              <input type="number" id="gtk-urutan" value="10" min="1" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="gtk-foto">Foto GTK (Rasio Potret 3:4 direkomendasikan — otomatis dikompres)</label>
+            <input type="file" id="gtk-foto" accept="image/*">
+            <img id="gtk-preview" alt="Pratinjau Foto GTK" style="display:none; width:120px; height:160px; object-fit:cover; object-position:top center; border-radius:8px; margin-top:10px; border:2px solid #CBD5E1;">
+          </div>
+
+          <button type="submit" id="btn-simpan-gtk" class="btn-primary">+ Simpan Data GTK</button>
+        </form>
+
+        <div class="photo-grid" id="gtk-admin-list">Memuat data GTK...</div>
+      </div>
     </main>
   </div>
 
