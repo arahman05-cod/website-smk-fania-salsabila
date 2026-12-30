@@ -266,12 +266,12 @@
     <header class="admin-header">
       <h1>Dashboard CMS (Online — Supabase) — SMKS Kesehatan Fania Salsabila</h1>
       <div class="admin-nav-actions">
-        <a href="unduhan.html" target="_blank">Halaman Unduhan ↗</a>
         <a href="index.html" target="_blank">Lihat Beranda ↗</a>
         <a href="profil.html" target="_blank">Halaman Profil ↗</a>
         <a href="berita.html" target="_blank">Halaman Berita ↗</a>
         <a href="galeri.html" target="_blank">Halaman Galeri ↗</a>
         <a href="gtk.html" target="_blank">Halaman GTK ↗</a>
+        <a href="unduhan.html" target="_blank">Halaman Unduhan ↗</a>
         <button id="btn-logout">Keluar</button>
       </div>
     </header>
@@ -495,7 +495,8 @@
 
         <div class="photo-grid" id="gtk-admin-list">Memuat data GTK...</div>
       </div>
-<!-- SECTION 8: KELOLA PUSAT UNDUHAN / PDF -->
+
+      <!-- SECTION 8: KELOLA PUSAT UNDUHAN / PDF -->
       <div class="cms-card">
         <h2>Kelola Pusat Unduhan &amp; Dokumen PDF</h2>
         <p class="cms-subtitle">Upload file PDF (Brosur PPDB, Kalender Akademik, Tata Tertib, dll.) ke Supabase Storage (folder <code>unduhan/</code>) agar tampil otomatis di halaman <code>unduhan.html</code>.</p>
@@ -554,6 +555,7 @@
           </table>
         </div>
       </div>
+
     </main>
   </div>
 
@@ -581,6 +583,9 @@
     const gtkPreview = document.getElementById("gtk-preview");
     const btnSimpanGtk = document.getElementById("btn-simpan-gtk");
     const gtkAdminList = document.getElementById("gtk-admin-list");
+    const unduhanForm = document.getElementById("unduhan-form");
+    const btnSimpanUnduhan = document.getElementById("btn-simpan-unduhan");
+    const unduhanAdminList = document.getElementById("unduhan-admin-list");
 
     const BUCKET_NAME = "website-assets";
 
@@ -616,6 +621,7 @@
         renderGaleriAdmin();
         loadProfilAdmin();
         renderGtkAdmin();
+        renderUnduhanAdmin();
       } else {
         loginSection.style.display = "flex";
         dashboardSection.style.display = "none";
@@ -1158,6 +1164,100 @@
 
       document.querySelectorAll(".btn-hapus-gtk").forEach(btn => {
         btn.addEventListener("click", () => hapusGtk(btn.dataset.id));
+      });
+    }
+
+    // === MANAJEMEN UNDUHAN (TABEL unduhan + SUPABASE STORAGE) ===
+    unduhanForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const fileInput = document.getElementById("u-file");
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      btnSimpanUnduhan.disabled = true;
+      btnSimpanUnduhan.textContent = "Mengupload...";
+
+      const ext = file.name.split(".").pop().toLowerCase();
+      const filePath = `unduhan/doc-${Date.now()}.${ext}`;
+
+      const { error: uploadError } = await supabase.storage
+        .from(BUCKET_NAME)
+        .upload(filePath, file, { upsert: true });
+
+      if (uploadError) {
+        alert("Gagal upload file ke Supabase Storage: " + uploadError.message);
+        btnSimpanUnduhan.disabled = false;
+        btnSimpanUnduhan.textContent = "+ Upload & Simpan Dokumen";
+        return;
+      }
+
+      const { data: urlData } = supabase.storage
+        .from(BUCKET_NAME)
+        .getPublicUrl(filePath);
+
+      const payload = {
+        judul: document.getElementById("u-judul").value.trim(),
+        kategori: document.getElementById("u-kategori").value,
+        label_format: document.getElementById("u-label").value.trim(),
+        urutan: parseInt(document.getElementById("u-urutan").value, 10) || 10,
+        deskripsi: document.getElementById("u-deskripsi").value.trim(),
+        file_url: urlData.publicUrl
+      };
+
+      const { error } = await supabase.from("unduhan").insert([payload]);
+
+      btnSimpanUnduhan.disabled = false;
+      btnSimpanUnduhan.textContent = "+ Upload & Simpan Dokumen";
+
+      if (error) {
+        alert("Gagal menyimpan data dokumen: " + error.message);
+        return;
+      }
+
+      unduhanForm.reset();
+      alert("Dokumen berhasil diupload & tersimpan di Supabase!");
+      renderUnduhanAdmin();
+    });
+
+    async function hapusUnduhan(id) {
+      if (!confirm("Yakin ingin menghapus dokumen ini?")) return;
+      const { error } = await supabase.from("unduhan").delete().eq("id", id);
+      if (error) {
+        alert("Gagal menghapus dokumen: " + error.message);
+        return;
+      }
+      renderUnduhanAdmin();
+    }
+
+    async function renderUnduhanAdmin() {
+      const { data, error } = await supabase
+        .from("unduhan")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        unduhanAdminList.innerHTML = `<tr><td colspan="5" style="color:#DC2626;">Gagal memuat dokumen: ${error.message}</td></tr>`;
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        unduhanAdminList.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748B;">Belum ada dokumen unduhan.</td></tr>`;
+        return;
+      }
+
+      unduhanAdminList.innerHTML = data.map(item => `
+        <tr>
+          <td><a href="${item.file_url}" target="_blank" rel="noopener" style="color:#0D47A1; font-weight:700;">${item.judul}</a></td>
+          <td>${item.kategori}</td>
+          <td>${item.label_format || 'PDF'}</td>
+          <td>${item.urutan}</td>
+          <td><button class="btn-danger btn-hapus-unduhan" data-id="${item.id}">Hapus</button></td>
+        </tr>
+      `).join("");
+
+      document.querySelectorAll(".btn-hapus-unduhan").forEach(btn => {
+        btn.addEventListener("click", () => hapusUnduhan(btn.dataset.id));
       });
     }
 
