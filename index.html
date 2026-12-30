@@ -442,7 +442,7 @@
       const { data: photoData } = await supabase
         .from("website_photos")
         .select("*")
-        .eq("photo_key", "kepsek")
+        .eq("slot_key", "kepsek")
         .single();
 
       if (photoData && (photoData.image_url || photoData.url || photoData.public_url)) {
