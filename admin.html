@@ -272,6 +272,7 @@
         <a href="galeri.html" target="_blank">Halaman Galeri ↗</a>
         <a href="gtk.html" target="_blank">Halaman GTK ↗</a>
         <a href="unduhan.html" target="_blank">Halaman Unduhan ↗</a>
+        <a href="dapodik.html" target="_blank">Halaman Dapodik ↗</a>
         <button id="btn-logout">Keluar</button>
       </div>
     </header>
@@ -555,7 +556,86 @@
           </table>
         </div>
       </div>
+<!-- SECTION 9: KELOLA DATA DAPODIK -->
+      <div class="cms-card">
+        <h2>Kelola Data Sekolah (Dapodik)</h2>
+        <p class="cms-subtitle">Perbarui statistik peserta didik, rombel, dan legalitas resmi yang tampil di halaman <code>dapodik.html</code>. Jumlah GTK dihitung otomatis dari tabel GTK.</p>
 
+        <form id="dapodik-form">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;">
+            <div class="form-group">
+              <label for="dp-in-semester">Semester / Tahun Ajaran</label>
+              <input type="text" id="dp-in-semester" placeholder="Contoh: 2026/2027 Ganjil" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-total-siswa">Total Peserta Didik</label>
+              <input type="number" id="dp-in-total-siswa" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-total-rombel">Jumlah Rombel</label>
+              <input type="number" id="dp-in-total-rombel" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-total-lab">Jumlah Laboratorium</label>
+              <input type="number" id="dp-in-total-lab" min="0" value="4" required>
+            </div>
+          </div>
+
+          <h3 style="font-size: 0.98rem; color: #0F172A; margin: 16px 0 10px;">Rincian Siswa per Program Keahlian (L / P)</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+            <div class="form-group">
+              <label for="dp-in-kep-l">Keperawatan (L)</label>
+              <input type="number" id="dp-in-kep-l" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-kep-p">Keperawatan (P)</label>
+              <input type="number" id="dp-in-kep-p" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-far-l">Farmasi Klinis (L)</label>
+              <input type="number" id="dp-in-far-l" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-far-p">Farmasi Klinis (P)</label>
+              <input type="number" id="dp-in-far-p" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-tlm-l">TLM / Lab Medik (L)</label>
+              <input type="number" id="dp-in-tlm-l" min="0" value="0" required>
+            </div>
+            <div class="form-group">
+              <label for="dp-in-tlm-p">TLM / Lab Medik (P)</label>
+              <input type="number" id="dp-in-tlm-p" min="0" value="0" required>
+            </div>
+          </div>
+
+          <h3 style="font-size: 0.98rem; color: #0F172A; margin: 16px 0 10px;">Identitas &amp; Legalitas Resmi</h3>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;">
+            <div class="form-group">
+              <label for="dp-in-npsn">NPSN</label>
+              <input type="text" id="dp-in-npsn" placeholder="Contoh: 10506165">
+            </div>
+            <div class="form-group">
+              <label for="dp-in-akreditasi">Akreditasi</label>
+              <input type="text" id="dp-in-akreditasi" placeholder="Contoh: A (Unggul)">
+            </div>
+            <div class="form-group">
+              <label for="dp-in-sk">SK Izin Operasional</label>
+              <input type="text" id="dp-in-sk" placeholder="Nomor SK Izin Operasional">
+            </div>
+            <div class="form-group">
+              <label for="dp-in-kurikulum">Kurikulum</label>
+              <input type="text" id="dp-in-kurikulum" placeholder="Contoh: Kurikulum Merdeka">
+            </div>
+            <div class="form-group">
+              <label for="dp-in-kepemilikan">Status Kepemilikan</label>
+              <input type="text" id="dp-in-kepemilikan" placeholder="Contoh: Yayasan">
+            </div>
+          </div>
+
+          <button type="submit" id="btn-simpan-dapodik" class="btn-primary">Simpan Data Dapodik</button>
+        </form>
+      </div>
     </main>
   </div>
 
@@ -622,6 +702,7 @@
         loadProfilAdmin();
         renderGtkAdmin();
         renderUnduhanAdmin();
+        loadDapodikAdmin();
       } else {
         loginSection.style.display = "flex";
         dashboardSection.style.display = "none";
@@ -1262,6 +1343,73 @@
     }
 
     checkAuth();
+    // === MANAJEMEN DATA DAPODIK (TABEL data_dapodik) ===
+    const dapodikForm = document.getElementById("dapodik-form");
+    const btnSimpanDapodik = document.getElementById("btn-simpan-dapodik");
+
+    async function loadDapodikAdmin() {
+      const { data, error } = await supabase
+        .from("data_dapodik")
+        .select("*")
+        .eq("id", 1)
+        .single();
+
+      if (error || !data) return;
+
+      document.getElementById("dp-in-semester").value = data.semester || "";
+      document.getElementById("dp-in-total-siswa").value = data.total_siswa ?? 0;
+      document.getElementById("dp-in-total-rombel").value = data.total_rombel ?? 0;
+      document.getElementById("dp-in-total-lab").value = data.total_lab ?? 4;
+      document.getElementById("dp-in-kep-l").value = data.siswa_keperawatan_l ?? 0;
+      document.getElementById("dp-in-kep-p").value = data.siswa_keperawatan_p ?? 0;
+      document.getElementById("dp-in-far-l").value = data.siswa_farmasi_l ?? 0;
+      document.getElementById("dp-in-far-p").value = data.siswa_farmasi_p ?? 0;
+      document.getElementById("dp-in-tlm-l").value = data.siswa_tlm_l ?? 0;
+      document.getElementById("dp-in-tlm-p").value = data.siswa_tlm_p ?? 0;
+      document.getElementById("dp-in-npsn").value = data.npsn || "";
+      document.getElementById("dp-in-akreditasi").value = data.akreditasi || "";
+      document.getElementById("dp-in-sk").value = data.sk_operasional || "";
+      document.getElementById("dp-in-kurikulum").value = data.kurikulum || "";
+      document.getElementById("dp-in-kepemilikan").value = data.status_kepemilikan || "";
+    }
+
+    dapodikForm.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      btnSimpanDapodik.disabled = true;
+      btnSimpanDapodik.textContent = "Menyimpan...";
+
+      const payload = {
+        id: 1,
+        semester: document.getElementById("dp-in-semester").value.trim(),
+        total_siswa: parseInt(document.getElementById("dp-in-total-siswa").value, 10) || 0,
+        total_rombel: parseInt(document.getElementById("dp-in-total-rombel").value, 10) || 0,
+        total_lab: parseInt(document.getElementById("dp-in-total-lab").value, 10) || 0,
+        siswa_keperawatan_l: parseInt(document.getElementById("dp-in-kep-l").value, 10) || 0,
+        siswa_keperawatan_p: parseInt(document.getElementById("dp-in-kep-p").value, 10) || 0,
+        siswa_farmasi_l: parseInt(document.getElementById("dp-in-far-l").value, 10) || 0,
+        siswa_farmasi_p: parseInt(document.getElementById("dp-in-far-p").value, 10) || 0,
+        siswa_tlm_l: parseInt(document.getElementById("dp-in-tlm-l").value, 10) || 0,
+        siswa_tlm_p: parseInt(document.getElementById("dp-in-tlm-p").value, 10) || 0,
+        npsn: document.getElementById("dp-in-npsn").value.trim(),
+        akreditasi: document.getElementById("dp-in-akreditasi").value.trim(),
+        sk_operasional: document.getElementById("dp-in-sk").value.trim(),
+        kurikulum: document.getElementById("dp-in-kurikulum").value.trim(),
+        status_kepemilikan: document.getElementById("dp-in-kepemilikan").value.trim(),
+        updated_at: new Date().toISOString()
+      };
+
+      const { error } = await supabase.from("data_dapodik").upsert(payload);
+
+      btnSimpanDapodik.disabled = false;
+      btnSimpanDapodik.textContent = "Simpan Data Dapodik";
+
+      if (error) {
+        alert("Gagal menyimpan data Dapodik: " + error.message);
+        return;
+      }
+
+      alert("Data Dapodik berhasil diperbarui!");
+    });
   </script>
 </body>
 </html>
