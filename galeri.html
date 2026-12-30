@@ -154,28 +154,28 @@
         .order("created_at", { ascending: false });
 
       if (error) {
-        videoGrid.innerHTML = <p style="grid-column:1/-1; text-align:center; color:#DC2626;">Gagal memuat video: {error.message}</p>;
+        videoGrid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#DC2626;">Gagal memuat video: ${error.message}</p>`;
         return;
       }
       if (!data || data.length === 0) {
-        videoGrid.innerHTML = <p style="grid-column:1/-1; text-align:center; color:#64748B;">Belum ada video kegiatan yang ditambahkan.</p>;
+        videoGrid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:#64748B;">Belum ada video kegiatan yang ditambahkan.</p>`;
         return;
       }
 
       videoGrid.innerHTML = data.map(v => {
         const id = getYouTubeId(v.youtube_url);
         if (!id) return "";
-        return 
+        return `
           <div class="video-card">
             <div class="video-frame">
-              <iframe src="https://www.youtube.com/embed/{id}" title="{v.judul}" allowfullscreen loading="lazy"></iframe>
+              <iframe src="https://www.youtube.com/embed/${id}" title="${v.judul}" allowfullscreen loading="lazy"></iframe>
             </div>
             <div class="video-info">
-              <h3>{v.judul}</h3>
-              {v.deskripsi ? <p>{v.deskripsi}</p> : ""}
+              <h3>${v.judul}</h3>
+              ${v.deskripsi ? `<p>${v.deskripsi}</p>` : ""}
             </div>
           </div>
-        ;
+        `;
       }).join("");
     }
 
