@@ -288,17 +288,18 @@
       <!-- SAMBUTAN KEPALA SEKOLAH -->
   <section class="sambutan-section" id="sambutan">
     <div class="sambutan-card">
-      <div class="sambutan-photo">
-        <span style="font-size:2.5rem;">👨‍⚕️</span>
-        <span style="margin-top:8px; font-size:0.85rem;">Foto Kepala Sekolah</span>
+      <div class="sambutan-photo" style="border:none; padding:0;">
+        <img id="home-kepsek-foto" src="assets/img/kepsek.jpg" alt="Kepala SMKS Kesehatan Fania Salsabila" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-size:2.5rem;&quot;>👨‍⚕️</span><span style=&quot;margin-top:8px; font-size:0.85rem;&quot;>Foto Kepala Sekolah</span>';">
       </div>
       <div class="sambutan-body">
         <span class="badge-resmi">Sambutan Resmi</span>
         <h2>Sambutan Kepala Sekolah</h2>
-        <p>Assalamu’alaikum Warahmatullahi Wabarakatuh. Selamat datang di website resmi <strong>SMKS Kesehatan Fania Salsabila Kota Jambi</strong>. Website ini kami hadirkan sebagai sarana informasi terbuka, akurat, dan terpadu bagi siswa, orang tua, alumni, serta masyarakat luas.</p>
-        <p>Dengan dukungan kurikulum vokasi kesehatan, laboratorium praktik yang memadai, serta kerja sama bersama berbagai fasilitas kesehatan, kami berkomitmen mencetak lulusan yang kompeten, berakhlak mulia, dan siap berkarier di dunia kesehatan.</p>
+        <div id="home-sambutan-text">
+          <p>Assalamu’alaikum Warahmatullahi Wabarakatuh. Selamat datang di website resmi <strong>SMKS Kesehatan Fania Salsabila Kota Jambi</strong>. Website ini kami hadirkan sebagai sarana informasi terbuka, akurat, dan terpadu bagi siswa, orang tua, alumni, serta masyarakat luas.</p>
+          <p>Dengan dukungan kurikulum vokasi kesehatan, laboratorium praktik yang memadai, serta kerja sama bersama berbagai fasilitas kesehatan, kami berkomitmen mencetak lulusan yang kompeten, berakhlak mulia, dan siap berkarier di dunia kesehatan.</p>
+        </div>
         <div class="sambutan-sign">
-          <strong>Kepala SMKS Kesehatan Fania Salsabila</strong>
+          <strong id="home-kepsek-nama">Kepala SMKS Kesehatan Fania Salsabila</strong>
           <span>Kota Jambi</span>
         </div>
       </div>
@@ -416,6 +417,29 @@
       }).join("");
     }
 
+    async function loadHomeSambutan() {
+      const { data, error } = await supabase
+        .from("profil_sekolah")
+        .select("sambutan, nama_kepsek")
+        .eq("id", 1)
+        .single();
+
+      if (error || !data) return;
+
+      if (data.sambutan) {
+        const elText = document.getElementById("home-sambutan-text");
+        elText.innerHTML = data.sambutan
+          .split(/\n+/)
+          .filter(Boolean)
+          .map(p => `<p>${p}</p>`)
+          .join("");
+      }
+      if (data.nama_kepsek) {
+        document.getElementById("home-kepsek-nama").textContent = data.nama_kepsek;
+      }
+    }
+
+    loadHomeSambutan();
     loadHomeStats();
     loadHomeNews();
   </script>
