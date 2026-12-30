@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -64,6 +64,17 @@
       font-size: 1rem;
       color: #0F172A;
     }
+      .video-section { max-width: 1140px; margin: 48px auto 0; padding: 0 16px 60px; scroll-margin-top: 90px; }
+    .video-section h2 { font-size: 1.6rem; font-weight: 800; color: #0D47A1; text-align: center; margin: 0 0 8px; }
+    .video-section .sub { text-align: center; color: #64748B; font-size: 0.94rem; margin: 0 0 28px; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .video-card { background: #FFF; border: 1px solid #E2E8F0; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 18px rgba(15,23,42,.04); }
+    .video-frame { position: relative; width: 100%; padding-top: 56.25%; background: #0F172A; }
+    .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-info { padding: 16px 18px; }
+    .video-info h3 { font-size: 1rem; font-weight: 800; color: #0F172A; margin: 0 0 6px; }
+    .video-info p { font-size: 0.86rem; color: #475569; margin: 0; line-height: 1.5; }
+    @media (max-width: 768px) { .video-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -86,6 +97,13 @@
     </div>
   </main>
 
+    <section id="video" class="video-section">
+    <h2>Galeri Video Kegiatan</h2>
+    <p class="sub">Dokumentasi video kegiatan belajar, praktik laboratorium, dan acara resmi SMKS Kesehatan Fania Salsabila Kota Jambi</p>
+    <div class="video-grid" id="videoGrid">
+      <p style="grid-column:1/-1; text-align:center; color:#64748B;">Memuat video kegiatan...</p>
+    </div>
+  </section>
   <div id="footer-placeholder"></div>
 
   <script type="module" src="assets/js/components-loader.js"></script>
@@ -121,6 +139,47 @@
     }
 
     loadGaleri();
+      function getYouTubeId(url) {
+      if (!url) return null;
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    async function loadVideos() {
+      const videoGrid = document.getElementById("videoGrid");
+      const { data, error } = await supabase
+        .from("video_kegiatan")
+        .select("*")
+        .order("urutan", { ascending: true })
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        videoGrid.innerHTML = <p style="grid-column:1/-1; text-align:center; color:#DC2626;">Gagal memuat video: {error.message}</p>;
+        return;
+      }
+      if (!data || data.length === 0) {
+        videoGrid.innerHTML = <p style="grid-column:1/-1; text-align:center; color:#64748B;">Belum ada video kegiatan yang ditambahkan.</p>;
+        return;
+      }
+
+      videoGrid.innerHTML = data.map(v => {
+        const id = getYouTubeId(v.youtube_url);
+        if (!id) return "";
+        return 
+          <div class="video-card">
+            <div class="video-frame">
+              <iframe src="https://www.youtube.com/embed/{id}" title="{v.judul}" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="video-info">
+              <h3>{v.judul}</h3>
+              {v.deskripsi ? <p>{v.deskripsi}</p> : ""}
+            </div>
+          </div>
+        ;
+      }).join("");
+    }
+
+    loadVideos();
   </script>
 </body>
 </html>
