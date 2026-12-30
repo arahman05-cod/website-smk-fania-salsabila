@@ -5,6 +5,135 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SMKS Kesehatan Fania Salsabila Kota Jambi</title>
   <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* === SEKSI STATISTIK & JEJAK ALUMNI === */
+    .stats-section {
+      background: linear-gradient(135deg, #0D47A1 0%, #1565C0 60%, #1E88E5 100%);
+      color: #FFFFFF;
+      padding: 50px 16px;
+      margin-top: 40px;
+    }
+    .stats-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stats-container h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #FFFFFF;
+    }
+    .stats-container p.stats-sub {
+      font-size: 0.92rem;
+      color: #E3F2FD;
+      margin: 0 0 32px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-card {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 24px 16px;
+      backdrop-filter: blur(4px);
+    }
+    .stat-number {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #FFD54F;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .stat-desc {
+      font-size: 0.8rem;
+      color: #E3F2FD;
+    }
+
+    /* === SEKSI MITRA RS, KLINIK & APOTEK === */
+    .partners-section {
+      background: #F4F8FB;
+      padding: 50px 16px;
+    }
+    .partners-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .partners-container h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #0D47A1;
+      margin: 0 0 8px;
+    }
+    .partners-container p {
+      font-size: 0.92rem;
+      color: #475569;
+      margin: 0 0 30px;
+    }
+    .partners-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .partner-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 10px;
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .partner-card:hover {
+      transform: translateY(-3px);
+      border-color: #1565C0;
+    }
+    .partner-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .partner-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1E293B;
+    }
+    .partner-type {
+      font-size: 0.78rem;
+      color: #64748B;
+      margin-top: 2px;
+    }
+
+    /* === RESPONSIF HP & TABLET === */
+    @media (max-width: 768px) {
+      .stats-grid,
+      .partners-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .stat-number {
+        font-size: 1.75rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .stats-grid,
+      .partners-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -12,6 +141,67 @@
   <div id="navbar-placeholder"></div>
   <div id="hero-placeholder"></div>
   <div id="programs-placeholder"></div>
+
+  <!-- === SEKSI STATISTIK & JEJAK ALUMNI === -->
+  <section class="stats-section" id="statistik">
+    <div class="stats-container">
+      <h2>Keunggulan &amp; Jejak Alumni</h2>
+      <p class="stats-sub">Komitmen SMKS Kesehatan Fania Salsabila dalam mencetak tenaga kesehatan profesional di Kota Jambi</p>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">A</div>
+          <div class="stat-label">Akreditasi Unggul</div>
+          <div class="stat-desc">Terakreditasi A dengan Nilai 93</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Program Keahlian</div>
+          <div class="stat-desc">Keperawatan, Farmasi &amp; TLM</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Mitra Faskes &amp; PKL</div>
+          <div class="stat-desc">RS, Puskesmas, Klinik &amp; Apotek</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">90%+</div>
+          <div class="stat-label">Lulusan Terserap</div>
+          <div class="stat-desc">Bekerja &amp; lanjut kuliah kesehatan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SEKSI MITRA RS, KLINIK & APOTEK === -->
+  <section class="partners-section" id="mitra">
+    <div class="partners-container">
+      <h2>Mitra Rumah Sakit, Klinik &amp; Apotek</h2>
+      <p>Jaringan kerja sama Praktik Kerja Lapangan (PKL) dan penyaluran kerja lulusan</p>
+      <div class="partners-grid">
+        <div class="partner-card">
+          <div class="partner-icon">🏥</div>
+          <div class="partner-name">Rumah Sakit Mitra</div>
+          <div class="partner-type">Kota &amp; Provinsi Jambi</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-icon">➕</div>
+          <div class="partner-name">Puskesmas Wilayah</div>
+          <div class="partner-type">Layanan Kesehatan Masyarakat</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-icon">💊</div>
+          <div class="partner-name">Apotek &amp; Farmasi</div>
+          <div class="partner-type">Jaringan Apotek Resmi</div>
+        </div>
+        <div class="partner-card">
+          <div class="partner-icon">🔬</div>
+          <div class="partner-name">Klinik &amp; Lab Medik</div>
+          <div class="partner-type">Pemeriksaan &amp; Diagnostik</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <div id="footer-placeholder"></div>
 
   <script type="module" src="assets/js/components-loader.js"></script>
