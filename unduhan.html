@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
@@ -168,7 +168,7 @@
   <main class="unduhan-section">
     <div class="unduhan-filter">
       <button class="active" data-cat="all">Semua Dokumen</button>
-      <button data-cat="ppdb">PPDB / SPMB</button>
+      <button data-cat="ppdb">SPMB / SPMB</button>
       <button data-cat="akademik">Akademik &amp; PKL</button>
       <button data-cat="peraturan">Peraturan &amp; Profil</button>
     </div>
@@ -189,7 +189,7 @@
     let allDocs = [];
 
     function getCategoryLabel(cat) {
-      if (cat === "ppdb") return "PPDB / SPMB";
+      if (cat === "ppdb") return "SPMB / SPMB";
       if (cat === "akademik") return "Akademik & PKL";
       return "Peraturan & Profil";
     }
