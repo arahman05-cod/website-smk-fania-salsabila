@@ -191,7 +191,7 @@ body {
   min-height: 430px;
   display: flex;
   align-items: center;
-  background: url('../img/hero-gedung.jpg') left center / cover no-repeat, #0D47A1;
+  background: url('../img/hero-gedung.jpg') left center / cover no-repeat, #717e92;
   color: #FFFFFF;
   overflow: hidden;
 }
@@ -516,4 +516,15 @@ html, body {
   .brand-text span {
     font-size: 0.8rem !important;
   }
+}
+
+/* === UBAH GRADASI WARNA HERO CARD (BIRU NAVY KE TEAL KESEHATAN) === */
+.hero-bg-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(10, 38, 71, 0.25) 0%,
+    rgba(11, 76, 166, 0.88) 32%,
+    rgba(13, 148, 136, 0.86) 68%,
+    rgba(10, 38, 71, 0.30) 100%
+  ) !important;
 }
