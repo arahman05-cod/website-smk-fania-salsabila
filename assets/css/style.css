@@ -481,3 +481,39 @@ html, body {
     margin: 0 auto !important;
   }
 }
+
+/* === PERBESAR LOGO & NAMA SEKOLAH DI HEADER === */
+.brand {
+  gap: 16px !important;
+  align-items: center !important;
+}
+.brand img {
+  width: 68px !important;
+  height: 68px !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+.brand-text h1 {
+  font-size: 1.45rem !important;
+  line-height: 1.15 !important;
+  letter-spacing: 0.4px !important;
+}
+.brand-text span {
+  font-size: 0.95rem !important;
+  margin-top: 3px !important;
+  display: block !important;
+}
+
+/* Responsif untuk layar HP */
+@media (max-width: 768px) {
+  .brand img {
+    width: 52px !important;
+    height: 52px !important;
+  }
+  .brand-text h1 {
+    font-size: 1.05rem !important;
+  }
+  .brand-text span {
+    font-size: 0.8rem !important;
+  }
+}
