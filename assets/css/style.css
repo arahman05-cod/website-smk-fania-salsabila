@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --primary: #0D47A1;     /* Biru Royal */
   --secondary: #009688;   /* Tosca Kesehatan */
   --accent: #FFC107;      /* Emas / Kuning */
@@ -529,11 +529,16 @@ html, body {
   ) !important;
 }
 
-/* === OPTIMASI PERFORMA SCROLL (60FPS) === */
+/* === OPTIMASI PERFORMA SCROLL RINGAN === */
 html {
   scroll-behavior: auto;
 }
-header, .navbar, [style*="position: fixed"], [style*="position: sticky"] {
-  will-change: transform;
-  transform: translateZ(0);
+/* Kurangi beban repaint shadow di seluruh halaman */
+section, .stats-section, .sambutan-section, .news-home {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 400px;
+}
+/* Ringankan shadow pada kartu */
+.nh-card, .stat-card, .sambutan-card {
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
 }
