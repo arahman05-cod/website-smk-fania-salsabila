@@ -1,4 +1,4 @@
-const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxey3pDIm0DlpVvl0JD0pQRUWtsbYbJJUb6jqwn0rM1qukhzPRBXWsO6HpQnZo9iT5yFQ/exec";
+﻿const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwy1-mjXQKbu8oDLfBv-WV7Qlp0tWHqC3Lug1gy2iNl_86HCF0CWS8uMAibZhKMB-7x/exec";
 
 export async function submitToGoogleSheets(payload) {
   if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("PASTE_ID_SCRIPT")) {
