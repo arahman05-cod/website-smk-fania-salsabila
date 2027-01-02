@@ -528,3 +528,12 @@ html, body {
     rgba(10, 38, 71, 0.30) 100%
   ) !important;
 }
+
+/* === OPTIMASI PERFORMA SCROLL (60FPS) === */
+html {
+  scroll-behavior: auto;
+}
+header, .navbar, [style*="position: fixed"], [style*="position: sticky"] {
+  will-change: transform;
+  transform: translateZ(0);
+}
