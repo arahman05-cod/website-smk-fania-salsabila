@@ -1,3 +1,4 @@
+﻿import { supabase } from "../../assets/js/supabase-config.js";
 import { FORM_STEPS } from '../config/form-schema.js';
 import { SITE_INFO } from '../config/site-info.js';
 import { MEDIA } from '../config/media-manifest.js';
@@ -90,3 +91,26 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   });
 });
+
+// === SINKRONISASI FOTO JURUSAN DARI ADMIN CMS (SUPABASE) ===
+async function syncJurusanPhotosFromCMS() {
+  try {
+    const { data, error } = await supabase
+      .from("website_photos")
+      .select("*")
+      .in("slot_key", ["keperawatan", "farmasi", "tlm"]);
+
+    if (error || !data) return;
+
+    data.forEach(row => {
+      const url = row.image_url || row.url || row.public_url;
+      if (!url) return;
+      document.querySelectorAll('img[data-slot="' + row.slot_key + '"]').forEach(img => {
+        img.src = url;
+      });
+    });
+  } catch (e) {
+    console.warn("Gagal sinkronisasi foto jurusan SPMB:", e);
+  }
+}
+syncJurusanPhotosFromCMS();

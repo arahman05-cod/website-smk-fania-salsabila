@@ -1,4 +1,4 @@
-import { SITE_INFO } from '../config/site-info.js';
+﻿import { SITE_INFO } from '../config/site-info.js';
 import { MENU_CONFIG } from '../config/menu-config.js';
 import { PROGRAMS_DATA } from '../config/programs-config.js';
 import { MEDIA } from '../config/media-manifest.js';
@@ -49,7 +49,7 @@ export function renderStaticSections() {
   // 3. Program Keahlian
   const jurusanHtml = PROGRAMS_DATA.jurusan.map(j => `
     <div class="card" style="padding:0; overflow:hidden; display:flex; flex-direction:column;">
-      <img src="${j.foto || 'assets/images/siswa-kesehatan2.jpg'}" onerror="this.src='${MEDIA.heroBanner.fallback}'" alt="${j.nama}" style="width:100%; height:190px; object-fit:cover;" />
+      <img loading="lazy" decoding="async" data-slot="${j.slot}" src="${j.foto || 'assets/images/siswa-kesehatan2.jpg'}" onerror="this.src='${MEDIA.heroBanner.fallback}'" alt="${j.nama}" style="width:100%; height:190px; object-fit:cover;" />
       <div style="padding:1.5rem; flex:1; display:flex; flex-direction:column;">
         <span class="badge-pill" style="align-self:flex-start; margin-bottom:0.75rem;">${j.kode}</span>
         <h3 class="card-title">${j.nama}</h3>
